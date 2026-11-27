@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 观影助手 - 小鹅视频</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">小鹅<span>视频</span></a>
+    <a class="link" href="index.html">首页</a>
+    <a class="link active" href="chat.html">AI 观影助手</a>
+    <a class="link" href="review.html">影评情感分析</a>
+    <div class="spacer"></div>
+    <div class="user-chip">多轮对话 · 历史压缩</div>
+  </nav>
+
+  <div class="chat-layout">
+    <!-- 左侧会话列表 -->
+    <aside class="session-panel">
+      <div class="panel-head">
+        <span>会话列表</span>
+        <button class="btn-small" id="newSessionBtn">+ 新会话</button>
+      </div>
+      <div class="session-list" id="sessionList">
+        <div class="state">加载中...</div>
+      </div>
+    </aside>
+
+    <!-- 右侧聊天区 -->
+    <main class="chat-main">
+      <div class="chat-history" id="chatHistory">
+        <div class="bubble-row ai">
+          <div class="avatar">🦢</div>
+          <div class="bubble">你好，我是小鹅观影助手 🎬 说说你的心情、喜欢的类型，或者直接问我"周末看什么"，我来帮你挑选影片～</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="input-box">
+          <textarea id="chatInput" rows="1" placeholder="输入你的观影需求..."></textarea>
+          <button class="send-btn" id="sendBtn">发送</button>
+        </div>
+        <div class="input-tip">Enter 发送 · Shift+Enter 换行</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentSessionId = null;
+    let sending = false;
+    const historyBox = document.getElementById('chatHistory');
+    const inputBox = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // 简易 Markdown 渲染（代码块、行内代码、加粗）
+    function renderMarkdown(text) {
+      let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      html = html.replace(/```([\s\S]*?)```/g, (m, code) => '<pre>' + code.trim() + '</pre>');
+      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      return html;
+    }
+
+    function scrollBottom() { historyBox.scrollTop = historyBox.scrollHeight; }
+
+    function addBubble(role, content, isHtml) {
+      const row = document.createElement('div');
+      row.className = 'bubble-row ' + (role === 'user' ? 'user' : 'ai');
+      row.innerHTML = `
+        <div class="avatar">${role === 'user' ? '🙂' : '🦢'}</div>
+        <div class="bubble">${isHtml ? content : renderMarkdown(content)}</div>`;
+      historyBox.appendChild(row);
+      scrollBottom();
+      return row;
+    }
+
+    function addTyping() {
+      const row = document.createElement('div');
+      row.className = 'bubble-row ai';
+      row.id = 'typingRow';
+      row.innerHTML = `
+        <div class="avatar">🦢</div>
+        <div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+      historyBox.appendChild(row);
+      scrollBottom();
+    }
+    function removeTyping() { const t = document.getElementById('typingRow'); if (t) t.remove(); }
+
+    // 会话列表
+    async function loadSessions() {
+      const list = document.getElementById('sessionList');
+      try {
+        console.log('[前端请求] GET /api/ai/sessions');
+        const resp = await fetch('/api/ai/sessions');
+        const res = await resp.json();
+        console.log('[前端响应]', res);
+        if (res.code !== 0) { list.innerHTML = '<div class="state error">' + res.msg + '</div>'; return; }
+        if (res.data.length === 0) { list.innerHTML = '<div class="state">暂无会话，点击右上角新建</div>'; return; }
+        list.innerHTML = res.data.map(s => `
+          <div class="session-item ${s.id === currentSessionId ? 'active' : ''}" data-id="${s.id}">
+            <span class="title" title="${s.title}">${s.title}</span>
+            <span class="ops">
+              <span class="rename" data-id="${s.id}" title="重命名">✏️</span>
+              <span class="del" data-id="${s.id}" title="删除">🗑️</span>
+            </span>
+          </div>`).join('');
+      } catch (e) {
+        console.error('[前端异常]', e);
+        list.innerHTML = '<div class="state error">网络异常</div>';
+      }
+    }
+
+    // 加载某个会话的历史消息
+    async function openSession(id) {
+      currentSessionId = id;
+      try {
+        console.log('[前端请求] GET /api/ai/sessions/' + id + '/messages');
+        const resp = await fetch('/api/ai/sessions/' + id + '/messages');
+        const res = await resp.json();
+        console.log('[前端响应]', res);
+        historyBox.innerHTML = '';
+        if (res.code === 0 && res.data.length > 0) {
+          for (const m of res.data) addBubble(m.role, m.content);
+        } else {
+          addBubble('assistant', '会话已打开，继续和我聊吧～');
+        }
+      } catch (e) {
+        console.error('[前端异常]', e);
+      }
+      loadSessions();
+    }
+
+    // 新建会话
+    document.getElementById('newSessionBtn').addEventListener('click', () => {
+      currentSessionId = null;
+      historyBox.innerHTML = `
+        <div class="bubble-row ai">
+          <div class="avatar">🦢</div>
+          <div class="bubble">新会话已就绪 🎬 想看什么类型？说给我听听吧～</div>
+        </div>`;
+      loadSessions();
+    });
+
+    // 会话点击 / 重命名 / 删除
+    document.getElementById('sessionList').addEventListener('click', async e => {
+      const item = e.target.closest('.session-item');
+      if (!item) return;
+      const id = item.dataset.id;
+      if (e.target.classList.contains('rename')) {
+        const title = prompt('请输入新的会话标题：', item.querySelector('.title').textContent);
+        if (!title) return;
+        const resp = await fetch('/api/ai/sessions/' + id, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title })
+        });
+        const res = await resp.json();
+        console.log('[前端响应] 重命名', res);
+        loadSessions();
+        return;
+      }
+      if (e.target.classList.contains('del')) {
+        if (!confirm('确定删除该会话及全部聊天记录吗？')) return;
+        const resp = await fetch('/api/ai/sessions/' + id, { method: 'DELETE' });
+        const res = await resp.json();
+        console.log('[前端响应] 删除', res);
+        if (currentSessionId === Number(id)) {
+          currentSessionId = null;
+          historyBox.innerHTML = `<div class="bubble-row ai"><div class="avatar">🦢</div><div class="bubble">会话已删除，新建一个开始聊天吧～</div></div>`;
+        }
+        loadSessions();
+        return;
+      }
+      openSession(Number(id));
+    });
+
+    // 发送消息
+    async function sendMessage() {
+      if (sending) return;
+      const text = inputBox.value.trim();
+      if (!text) return;
+      sending = true;
+      sendBtn.disabled = true;
+      addBubble('user', text);
+      inputBox.value = '';
+      addTyping();
+      try {
+        console.log('[前端请求] POST /api/ai/chat', { sessionId: currentSessionId, message: text });
+        const resp = await fetch('/api/ai/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId: currentSessionId, message: text })
+        });
+        const res = await resp.json();
+        console.log('[前端响应]', res);
+        removeTyping();
+        if (res.code === 0) {
+          currentSessionId = res.data.sessionId;
+          addBubble('assistant', res.data.reply);
+          loadSessions();
+        } else {
+          addBubble('assistant', '⚠️ ' + res.msg);
+        }
+      } catch (e) {
+        console.error('[前端异常]', e);
+        removeTyping();
+        addBubble('assistant', '⚠️ 网络异常：' + e.message);
+      } finally {
+        sending = false;
+        sendBtn.disabled = false;
+        inputBox.focus();
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    // Enter 发送、Shift+Enter 换行
+    inputBox.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    loadSessions();
+  </script>
+</body>
+</html>

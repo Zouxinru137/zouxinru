@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小鹅视频 - AI 智能视频平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">小鹅<span>视频</span></a>
+    <a class="link active" href="index.html">首页</a>
+    <a class="link" href="chat.html">AI 观影助手</a>
+    <a class="link" href="review.html">影评情感分析</a>
+    <div class="spacer"></div>
+    <div class="user-chip">AI 已就绪</div>
+  </nav>
+
+  <!-- Hero 横幅 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">AI 智能推荐</div>
+      <h1>好内容，交给 AI 帮你找</h1>
+      <p>基于大语言模型的智能观影助手：说说你的心情和喜好，AI 为你挑选最合适的影片；还有影评情感分析，一句话读懂千万条评论。</p>
+      <a class="btn" href="chat.html">立即体验 AI 助手</a>
+      <a class="btn ghost" href="review.html">分析一条影评</a>
+    </div>
+  </section>
+
+  <!-- 影片列表 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>精选片库</h2>
+      <div class="tabs" id="tabs">
+        <div class="tab active" data-cat="全部">全部</div>
+        <div class="tab" data-cat="电视剧">电视剧</div>
+        <div class="tab" data-cat="电影">电影</div>
+        <div class="tab" data-cat="动漫">动漫</div>
+        <div class="tab" data-cat="综艺">综艺</div>
+      </div>
+    </div>
+    <div class="grid" id="movieGrid">
+      <div class="state">片库加载中...</div>
+    </div>
+  </section>
+
+  <footer class="footer">小鹅视频 · 《高级网页设计I》LLM应用设计实验 · 24002120217 邹欣茹</footer>
+
+  <script>
+    // 影片列表加载与分类筛选
+    let currentCat = '全部';
+
+    async function loadMovies() {
+      const grid = document.getElementById('movieGrid');
+      grid.innerHTML = '<div class="state">片库加载中...</div>';
+      try {
+        const url = '/api/movies' + (currentCat === '全部' ? '' : '?category=' + encodeURIComponent(currentCat));
+        console.log('[前端请求] GET', url);
+        const resp = await fetch(url);
+        const res = await resp.json();
+        console.log('[前端响应]', res);
+        if (res.code !== 0) {
+          grid.innerHTML = '<div class="state error">加载失败：' + res.msg + '</div>';
+          return;
+        }
+        const movies = res.data;
+        if (movies.length === 0) {
+          grid.innerHTML = '<div class="state">该分类下暂无影片</div>';
+          return;
+        }
+        grid.innerHTML = movies.map(m => `
+          <div class="card" title="${m.title}">
+            <img class="poster" src="${m.poster}" alt="${m.title}" loading="lazy">
+            <div class="info">
+              <div class="title">${m.title}</div>
+              <div class="meta">
+                <span>${m.category}</span>
+                <span class="rating">★ ${m.rating}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error('[前端异常]', e);
+        grid.innerHTML = '<div class="state error">网络异常：' + e.message + '</div>';
+      }
+    }
+
+    // 分类标签切换
+    document.getElementById('tabs').addEventListener('click', e => {
+      if (!e.target.classList.contains('tab')) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      currentCat = e.target.dataset.cat;
+      loadMovies();
+    });
+
+    loadMovies();
+  </script>
+</body>
+</html>
