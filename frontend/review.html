@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>影评情感分析 - 小鹅视频</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">小鹅<span>视频</span></a>
+    <a class="link" href="index.html">首页</a>
+    <a class="link" href="chat.html">AI 观影助手</a>
+    <a class="link active" href="review.html">影评情感分析</a>
+    <div class="spacer"></div>
+    <div class="user-chip">结构化 JSON 输出</div>
+  </nav>
+
+  <div class="review-layout">
+    <h1>影评情感分析</h1>
+    <div class="sub">Harness Engineering：输入一条影视评论，AI 将其转化为结构化 JSON 数据（情感极性、置信度、评论维度、实体抽取与摘要）。</div>
+
+    <!-- 输入区 -->
+    <div class="review-card">
+      <textarea id="commentInput" placeholder="例：这部剧剧情紧凑，主角演技炸裂，就是广告有点多。"></textarea>
+      <div class="analyze-row">
+        <span class="hint">将调用大模型进行结构化分析，结果自动落库</span>
+        <button class="btn" id="analyzeBtn">开始分析</button>
+      </div>
+    </div>
+
+    <!-- 结果区 -->
+    <div class="review-card result-panel" id="resultPanel">
+      <div id="resultBody"></div>
+      <div class="json-view" id="jsonView"></div>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="review-card">
+      <h2 style="font-size:17px; margin-bottom:14px;">最近分析记录</h2>
+      <div class="review-history" id="historyList">
+        <div class="state">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">小鹅视频 · 《高级网页设计I》LLM应用设计实验 · 24002120217 邹欣茹</footer>
+
+  <script>
+    const analyzeBtn = document.getElementById('analyzeBtn');
+
+    function sentimentText(s) {
+      return { positive: '正面 👍', neutral: '中性 😐', negative: '负面 👎' }[s] || s;
+    }
+
+    function renderResult(d) {
+      const pct = Math.round(d.confidence * 100);
+      document.getElementById('resultBody').innerHTML = `
+        <span class="sentiment-badge ${d.sentiment}">${sentimentText(d.sentiment)}</span>
+        <span style="color:var(--text-dim); font-size:13px; margin-left:10px;">摘要：${d.summary}</span>
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="label">置信度</div>
+            <div class="value">${pct}%</div>
+            <div class="confidence-bar"><div class="fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="result-item">
+            <div class="label">评论维度</div>
+            <div class="value" style="font-weight:normal;">
+              ${d.aspects.length ? d.aspects.map(a => '<span class="tag">' + a + '</span>').join('') : '<span style="color:var(--text-dim)">无</span>'}
+            </div>
+          </div>
+          <div class="result-item">
+            <div class="label">抽取实体</div>
+            <div class="value" style="font-weight:normal;">
+              ${d.entities.length ? d.entities.map(e => '<span class="tag">' + e.name + '（' + e.type + '）</span>').join('') : '<span style="color:var(--text-dim)">无</span>'}
+            </div>
+          </div>
+          <div class="result-item">
+            <div class="label">人工复核标记</div>
+            <div class="value">${d.need_review ? '⚠️ 需要复核' : '✅ 无需复核'}</div>
+          </div>
+        </div>`;
+      document.getElementById('jsonView').textContent = JSON.stringify(d, null, 2);
+      document.getElementById('resultPanel').classList.add('show');
+    }
+
+    // 发起分析
+    async function analyze() {
+      const comment = document.getElementById('commentInput').value.trim();
+      if (!comment) { alert('请输入评论内容'); return; }
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = '分析中...';
+      try {
+        console.log('[前端请求] POST /api/ai/review', { comment });
+        const resp = await fetch('/api/ai/review', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ comment })
+        });
+        const res = await resp.json();
+        console.log('[前端响应]', res);
+        if (res.code === 0) {
+          renderResult(res.data);
+          loadHistory();
+        } else if (res.code === 2003) {
+          renderResult(res.data);
+          alert('提示：' + res.msg);
+        } else {
+          alert('分析失败：' + res.msg);
+        }
+      } catch (e) {
+        console.error('[前端异常]', e);
+        alert('网络异常：' + e.message);
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = '开始分析';
+      }
+    }
+    analyzeBtn.addEventListener('click', analyze);
+
+    // 历史记录
+    async function loadHistory() {
+      const list = document.getElementById('historyList');
+      try {
+        console.log('[前端请求] GET /api/ai/reviews');
+        const resp = await fetch('/api/ai/reviews');
+        const res = await resp.json();
+        console.log('[前端响应]', res);
+        if (res.code !== 0) { list.innerHTML = '<div class="state error">' + res.msg + '</div>'; return; }
+        if (res.data.length === 0) { list.innerHTML = '<div class="state">暂无记录</div>'; return; }
+        list.innerHTML = res.data.map(r => `
+          <div class="history-item">
+            <span class="sentiment-badge ${r.sentiment}" style="font-size:12px; padding:3px 10px;">${sentimentText(r.sentiment)}</span>
+            <span class="txt">${r.comment}</span>
+            <span style="color:var(--text-dim); font-size:12px;">置信 ${Math.round(r.confidence * 100)}%</span>
+          </div>`).join('');
+      } catch (e) {
+        console.error('[前端异常]', e);
+        list.innerHTML = '<div class="state error">网络异常</div>';
+      }
+    }
+
+    loadHistory();
+  </script>
+</body>
+</html>
