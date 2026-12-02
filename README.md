@@ -29,6 +29,10 @@
 4. 后台管理：`http://localhost:3000/admin.html`（管理员账号 admin / 密码 zou123456）
 5. 测试账号：zoulin / 123456（普通用户，已注册）
 
+## 发布链接
+- 仓库主页（Git 发布，公开可 clone）：https://github.com/Zouxinru137/zouxinru
+- 网页访问（GitHub Pages 静态演示，接口需本地启动）：https://zouxinru137.github.io/zouxinru/
+
 ## 页面清单
 | 页面 | 文件 | 说明 |
 | ---- | ---- | ---- |
