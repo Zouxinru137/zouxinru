@@ -1,59 +1,100 @@
 <!--
   文件名：profile.html（个人中心）
   作者：邹欣茹  学号：24002120217
-  时间：2026-11-27
-  说明：三级项目个人中心 —— 登录态鉴权（未登录跳转）、用户信息展示、
-        收藏与观看历史（localStorage）、退出登录
+  时间：2026-11-27（2026-12-02 按 2026 版腾讯视频 App 界面重构为浅色主题）
+  说明：三级项目个人中心 —— 登录态鉴权（未登录不强制跳转，可点击登录）、
+        个人卡 + VIP 服务三列 + 快捷操作 + 观看历史横滑卡 + 菜单列表组；
+        收藏/观看历史基于 localStorage；观看统计与退出登录保留
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>zou 视频 - 我的</title>
+  <title>zou 视频 - 个人中心</title>
   <link rel="stylesheet" href="fonts/zou-iconfont.css">
   <link rel="stylesheet" href="css/zouxinru.css">
 </head>
-<body>
+<body class="zou-light">
   <div class="zou-page">
-    <!-- 用户信息头部 -->
-    <div class="zou-profile-head">
-      <img class="zou-profile-head__avatar" id="zouAvatar" src="images/avatar.png" alt="头像">
-      <div>
-        <div class="zou-profile-head__name" id="zouNickname">未登录</div>
-        <div class="zou-profile-head__uid" id="zouUid">登录后享受完整服务</div>
+    <!-- 顶部 icon 行：汉堡/扫描/信箱/设置 -->
+    <div class="zou-profile-icons">
+      <span class="zou-icon zou-icon-grid" id="zouIconMenu"></span>
+      <span class="zou-icon zou-icon-plus" id="zouIconScan"></span>
+      <span class="zou-icon zou-icon-chat" id="zouIconMail"></span>
+      <span class="zou-icon zou-icon-edit" id="zouIconSet"></span>
+    </div>
+
+    <!-- 个人卡 -->
+    <div class="zou-pcard">
+      <div class="zou-pcard__user">
+        <img class="zou-pcard__avatar" id="zouAvatar" src="images/avatar.png" alt="头像">
+        <div>
+          <div class="zou-pcard__name"><span id="zouNickname">点击登录</span><span class="zou-vip-badge">VIPO</span></div>
+          <div class="zou-pcard__point">积分：<span id="zouPointNum">0</span>　钻石：<span id="zouDiamondNum">0</span></div>
+        </div>
       </div>
+      <div class="zou-pcard__viprow">
+        <div class="zou-pcard__vip"><b>视频VIP</b><span>特惠续费VIP</span></div>
+        <div class="zou-pcard__vip"><b>体育VIP</b><span>立即开通</span></div>
+        <div class="zou-pcard__vip"><b>学生卡特惠</b><span>首年15元/月</span></div>
+      </div>
+      <div class="zou-pcard__freevip"><span class="zou-icon zou-icon-star"></span>免费领 VIP 卡</div>
     </div>
 
-    <!-- 数据统计 -->
-    <div class="zou-stat-row">
-      <div class="zou-stat-item"><div class="zou-stat-item__num" id="zouFavCount">0</div><div class="zou-stat-item__label">收藏</div></div>
-      <div class="zou-stat-item"><div class="zou-stat-item__num" id="zouHisCount">0</div><div class="zou-stat-item__label">看过</div></div>
-      <div class="zou-stat-item"><div class="zou-stat-item__num" id="zouSearchCount">0</div><div class="zou-stat-item__label">搜索记录</div></div>
+    <!-- 快捷操作 4 个 -->
+    <div class="zou-quick">
+      <div class="zou-quick__item" id="zouQuickFav"><span class="zou-icon zou-icon-plus"></span><p>预约/加追</p></div>
+      <div class="zou-quick__item" id="zouQuickDown"><span class="zou-icon zou-icon-film"></span><p>下载</p></div>
+      <div class="zou-quick__item" id="zouQuickFavStar"><span class="zou-icon zou-icon-star"></span><p>收藏</p></div>
+      <div class="zou-quick__item" id="zouQuickGoods"><span class="zou-icon zou-icon-heart"></span><p>我的周边</p></div>
     </div>
 
-    <!-- 我的收藏 -->
-    <section class="zou-section" id="zouFavSec" style="display:none">
-      <div class="zou-section__head"><div class="zou-section__title"><span class="zou-icon zou-icon-heart"></span>我的收藏</div></div>
-    </section>
-    <div class="zou-grid" id="zouFavGrid"></div>
+    <!-- 观看历史卡片（localStorage，横滑） -->
+    <div class="zou-hist-card">
+      <div class="zou-hist-card__head">
+        <b><span class="zou-icon zou-icon-history"></span>观看历史</b>
+        <span class="zou-hist-clear zou-icon zou-icon-trash" id="zouClearHis" title="清空观看历史"></span>
+      </div>
+      <div class="zou-hist-scroll" id="zouHisScroll"></div>
+      <div class="zou-hist-empty" id="zouHisEmpty" style="display:none">暂无观看历史　<a href="index.html" style="color:var(--zou-accent)">去逛逛</a></div>
+    </div>
 
-    <!-- 观看历史 -->
-    <section class="zou-section" id="zouHisSec" style="display:none">
-      <div class="zou-section__head"><div class="zou-section__title"><span class="zou-icon zou-icon-history"></span>观看历史</div></div>
-    </section>
-    <div id="zouHisList"></div>
+    <!-- 观看统计（保留原统计功能） -->
+    <div class="zou-menu-group" id="zouStatGroup" style="display:none">
+      <a class="zou-menu-item" href="javascript:void(0)" id="zouStatItem">
+        <span class="zou-icon zou-icon-chart"></span>
+        <span class="zou-menu-item__t">观看统计</span>
+        <span class="zou-menu-item__extra" id="zouStatText">收藏 0 · 历史 0</span>
+        <span class="zou-menu-item__arrow zou-icon zou-icon-arrow"></span>
+      </a>
+    </div>
 
-    <!-- 功能入口 -->
-    <div class="zou-cell-group">
-      <a class="zou-cell" id="zouClearHis" href="javascript:void(0)">
-        <span class="zou-icon zou-icon-trash"></span><span class="zou-cell__title">清空观看历史</span><span class="zou-cell__arrow zou-icon zou-icon-arrow"></span>
+    <!-- 菜单列表组 -->
+    <div class="zou-menu-group">
+      <a class="zou-menu-item" href="javascript:void(0)" id="zouMenuCoin">
+        <span class="zou-icon zou-icon-star"></span><span class="zou-menu-item__t">我的金币</span>
+        <span class="zou-menu-item__extra"></span><span class="zou-menu-item__arrow zou-icon zou-icon-arrow"></span>
       </a>
-      <a class="zou-cell" id="zouAdminEntry" href="admin.html" style="display:none">
-        <span class="zou-icon zou-icon-chart"></span><span class="zou-cell__title">后台管理系统（管理员）</span><span class="zou-cell__arrow zou-icon zou-icon-arrow"></span>
+      <a class="zou-menu-item" href="javascript:void(0)" id="zouMenuGame">
+        <span class="zou-icon zou-icon-play"></span><span class="zou-menu-item__t">我的游戏</span>
+        <span class="zou-menu-item__extra">登录送豪礼</span><span class="zou-menu-item__arrow zou-icon zou-icon-arrow"></span>
       </a>
-      <a class="zou-cell" id="zouLogout" href="javascript:void(0)">
-        <span class="zou-icon zou-icon-close"></span><span class="zou-cell__title">退出登录</span><span class="zou-cell__arrow zou-icon zou-icon-arrow"></span>
+      <a class="zou-menu-item" href="javascript:void(0)" id="zouMenuQuota">
+        <span class="zou-icon zou-icon-vip"></span><span class="zou-menu-item__t">额度</span>
+        <span class="zou-menu-item__extra"></span><span class="zou-menu-item__arrow zou-icon zou-icon-arrow"></span>
+      </a>
+      <a class="zou-menu-item" href="javascript:void(0)" id="zouMenuOrder">
+        <span class="zou-icon zou-icon-film"></span><span class="zou-menu-item__t">订单资产</span>
+        <span class="zou-menu-item__extra"></span><span class="zou-menu-item__arrow zou-icon zou-icon-arrow"></span>
+      </a>
+      <a class="zou-menu-item" href="admin.html" id="zouAdminEntry" style="display:none">
+        <span class="zou-icon zou-icon-chart"></span><span class="zou-menu-item__t">后台管理系统（管理员）</span>
+        <span class="zou-menu-item__extra"></span><span class="zou-menu-item__arrow zou-icon zou-icon-arrow"></span>
+      </a>
+      <a class="zou-menu-item zou-menu-item--danger" href="javascript:void(0)" id="zouLogout">
+        <span class="zou-icon zou-icon-close"></span><span class="zou-menu-item__t">退出登录</span>
+        <span class="zou-menu-item__extra"></span><span class="zou-menu-item__arrow zou-icon zou-icon-arrow"></span>
       </a>
     </div>
 
@@ -63,12 +104,13 @@
     </footer>
   </div>
 
-  <!-- 底部导航 -->
-  <nav class="zou-tabbar">
+  <!-- 底部导航（全站统一 5 页签，个人中心高亮） -->
+  <nav class="zou-tabbar zou-tabbar--light">
     <a class="zou-tabbar__item" href="index.html"><span class="zou-icon zou-icon-home"></span>首页</a>
-    <a class="zou-tabbar__item" href="list.html"><span class="zou-icon zou-icon-grid"></span>频道</a>
-    <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-fire"></span>排行</a>
-    <a class="zou-tabbar__item zou-tabbar__item--active" href="profile.html"><span class="zou-icon zou-icon-user"></span>我的</a>
+    <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-film"></span>短剧</a>
+    <a class="zou-tabbar__item" href="vip.html"><span class="zou-icon zou-icon-vip"></span>会员专区</a>
+    <a class="zou-tabbar__item" href="goods.html"><span class="zou-icon zou-icon-grid"></span>好物</a>
+    <a class="zou-tabbar__item zou-tabbar__item--active" href="profile.html"><span class="zou-icon zou-icon-user"></span>个人中心</a>
   </nav>
 
   <script src="js/zou-common.js"></script>

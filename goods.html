@@ -1,0 +1,76 @@
+<!--
+  文件名：goods.html（好物商城页）
+  作者：邹欣茹  学号：24002120217
+  时间：2026-12-02
+  说明：三级项目好物页（2026 版腾讯视频 App 界面）—— 热销 GOODS 页头、
+        彩色分类 chips（点击过滤）、蓝色大促销 banner（含三列商品卡）、
+        2×2 商品网格、排序 tab（推荐/最新/销量，JS 排序重渲染）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>zou 视频 - 好物</title>
+  <link rel="stylesheet" href="fonts/zou-iconfont.css">
+  <link rel="stylesheet" href="css/zouxinru.css">
+</head>
+<body class="zou-light">
+  <div class="zou-page">
+    <!-- 页头：热销 GOODS + 搜索/购物车/用户 -->
+    <header class="zou-goods-head">
+      <span class="zou-goods-head__t1">热销</span>
+      <span class="zou-goods-head__t2">G<i>O</i><i>O</i>DS</span>
+      <div class="zou-goods-head__ops">
+        <a class="zou-icon zou-icon-search" href="search.html"></a>
+        <span class="zou-icon zou-icon-heart" id="zouCartBtn"></span>
+        <a class="zou-icon zou-icon-user" href="profile.html"></a>
+      </div>
+    </header>
+
+    <!-- 分类 chips（点击过滤下方商品） -->
+    <div class="zou-goods-chips" id="zouGoodsChips"></div>
+    <div class="zou-goods-tabs" id="zouGoodsTabs"></div>
+
+    <!-- 大促销 banner：蓝底大卡 + 内嵌三列商品卡 -->
+    <div class="zou-goods-promo">
+      <img class="zou-goods-promo__img" src="images/banner2.jpg" alt="促销装饰">
+      <div class="zou-goods-promo__t1">现在就出发3</div>
+      <div class="zou-goods-promo__t2">亚克力扭蛋挂件</div>
+      <div class="zou-goods-promo__price">¥39</div>
+      <span class="zou-goods-promo__more">更多10款好物 <span class="zou-icon zou-icon-arrow"></span></span>
+      <div class="zou-goods-promo__grid" id="zouPromoGrid"></div>
+    </div>
+
+    <!-- 2×2 商品网格 -->
+    <div class="zou-goods-grid2" id="zouGoodsGrid2"></div>
+
+    <!-- 排序 tab（推荐/最新/销量） -->
+    <div class="zou-goods-sort" id="zouGoodsSort">
+      <span class="zou-goods-sort__item zou-goods-sort__item--active" data-sort="rec">推荐</span>
+      <span class="zou-goods-sort__item" data-sort="new">最新</span>
+      <span class="zou-goods-sort__item" data-sort="sales">销量</span>
+    </div>
+
+    <!-- 商品三列卡片（chips 过滤 + 排序） -->
+    <div class="zou-goods-promo__grid zou-goods-all" id="zouGoodsGrid" style="margin:0.5rem 0.875rem 0; padding:0"></div>
+
+    <footer class="zou-footer">
+      zou视频 · 《高级网页设计I》三级项目<br>
+      制作：邹欣茹 24002120217 · 2026年11月
+    </footer>
+  </div>
+
+  <!-- 底部导航（全站统一 5 页签） -->
+  <nav class="zou-tabbar zou-tabbar--light">
+    <a class="zou-tabbar__item" href="index.html"><span class="zou-icon zou-icon-home"></span>首页</a>
+    <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-film"></span>短剧</a>
+    <a class="zou-tabbar__item" href="vip.html"><span class="zou-icon zou-icon-vip"></span>会员专区</a>
+    <a class="zou-tabbar__item zou-tabbar__item--active" href="goods.html"><span class="zou-icon zou-icon-grid"></span>好物</a>
+    <a class="zou-tabbar__item" href="profile.html"><span class="zou-icon zou-icon-user"></span>个人中心</a>
+  </nav>
+
+  <script src="js/zou-common.js"></script>
+  <script src="js/zou-goods.js"></script>
+</body>
+</html>

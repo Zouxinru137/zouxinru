@@ -1,9 +1,11 @@
 <!--
   文件名：detail.html（内容/详情页）
   作者：邹欣茹  学号：24002120217
-  时间：2026-11-27
-  说明：三级项目详情页 —— 通过 URL 传参 id（detail.html?id=x）调用详情接口加载数据；
-        包含 AI 剧情简介（LLM 调用）、AI 智能客服对话框、评论列表与发表评论、相关推荐
+  时间：2026-11-27（2026-12-02 按 2026 版腾讯视频 App 详情页重构为浅色主题）
+  说明：三级项目详情页 —— 顶部 16:9 播放器 + 流量提示条（localStorage 记忆）、
+        浅色大圆角内容卡（标题折叠、简介、两列 meta 网格、演员 tab + 横滑头像卡、
+        海报剧照区）；通过 URL 传参 id（detail.html?id=x）调用详情接口加载数据；
+        包含 AI 剧情简介（LLM 调用）、AI 智能客服对话框、评论列表与发表评论
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -14,30 +16,61 @@
   <link rel="stylesheet" href="fonts/zou-iconfont.css">
   <link rel="stylesheet" href="css/zouxinru.css">
 </head>
-<body>
+<body class="zou-dpage">
   <div class="zou-page">
-    <!-- 海报区 + 播放按钮 -->
-    <div class="zou-detail-hero">
-      <img class="zou-detail-hero__poster" id="zouPoster" src="images/banner1.jpg" alt="海报">
-      <button class="zou-detail-hero__play" id="zouPlayBtn"><span class="zou-icon zou-icon-play"></span></button>
-      <a class="zou-detail-hero__back" href="javascript:history.back()"><span class="zou-icon zou-icon-arrow" style="transform:rotate(180deg)"></span></a>
+    <!-- 顶部播放器区：海报铺满 + 中央播放按钮 + 返回 -->
+    <div class="zou-player">
+      <img class="zou-player__img" id="zouPoster" src="images/banner1.jpg" alt="海报">
+      <button class="zou-player__btn" id="zouPlayBtn"><span class="zou-icon zou-icon-play"></span></button>
+      <a class="zou-player__back" href="javascript:history.back()"><span class="zou-icon zou-icon-arrow" style="transform:rotate(180deg)"></span></a>
     </div>
 
-    <!-- 影片信息 -->
-    <div class="zou-detail-info" id="zouDetailInfo">
-      <div class="zou-detail-info__title" id="zouTitle">加载中...</div>
-      <div class="zou-detail-info__meta" id="zouMeta"></div>
-      <div class="zou-detail-info__row"><span class="zou-tag">导演</span> <b id="zouDirector">-</b></div>
-      <div class="zou-detail-info__row"><span class="zou-tag">主演</span> <b id="zouActors">-</b></div>
-      <div class="zou-detail-info__row"><span class="zou-tag">官方简介</span> <b id="zouSummary">-</b></div>
+    <!-- 流量提示条（数字按集数伪造；"不再提示"收起并存 localStorage） -->
+    <div class="zou-flow-tip" id="zouFlowTip">
+      <span>播放将消耗 <b id="zouFlowNum">103</b>M 流量</span>
+      <span class="zou-flow-tip__close" id="zouFlowClose">不再提示</span>
     </div>
 
-    <div style="display:flex; gap:0.625rem; margin:0 0.875rem">
+    <!-- 浅色内容大圆角卡片（上翻盖住播放器底部） -->
+    <div class="zou-dcard">
+      <div class="zou-dcard__head">
+        <div class="zou-dcard__title" id="zouTitle">加载中...</div>
+        <span class="zou-dcard__fold zou-icon zou-icon-arrow" id="zouDcardFold" style="transform:rotate(-90deg)"></span>
+      </div>
+      <!-- 简介段落（可收起/展开） -->
+      <div class="zou-dcard__summary" id="zouSummary">简介加载中...</div>
+
+      <!-- 两列 meta 网格（"收起▲"可折叠为两行） -->
+      <div class="zou-dmeta" id="zouMetaGrid"></div>
+    </div>
+
+    <!-- 演员 tab 行（点击过滤下方卡片） -->
+    <div class="zou-dcard" style="margin-top:-1rem; padding-top:0">
+      <div class="zou-dtabs" id="zouActorTabs">
+        <span class="zou-dtab zou-dtab--active" data-at="all">全部</span>
+        <span class="zou-dtab" data-at="actor">主演</span>
+        <span class="zou-dtab" data-at="director">导演</span>
+        <span class="zou-dtab" data-at="writer">编剧</span>
+        <span class="zou-dtabs__arrow zou-icon zou-icon-arrow"></span>
+      </div>
+      <!-- 横向滑动演员卡 -->
+      <div class="zou-dactors" id="zouActorRow"></div>
+
+      <!-- 海报剧照区 -->
+      <div class="zou-dstills__head">
+        <b>海报剧照</b>
+        <span>全部<b id="zouStillsCount">2</b>张</span>
+      </div>
+      <div class="zou-dstills__row" id="zouStillsRow"></div>
+    </div>
+
+    <!-- 操作按钮（收藏 + 播放，原功能保留） -->
+    <div style="display:flex; gap:0.625rem; margin:0.5rem 0.875rem">
       <button class="zou-btn" id="zouFavBtn" style="flex:1"><span class="zou-icon zou-icon-heart"></span> 收藏</button>
       <button class="zou-btn zou-btn--ghost" id="zouPlayBtn2" style="flex:1"><span class="zou-icon zou-icon-play"></span> 立即播放</button>
     </div>
 
-    <!-- AI 剧情简介（LLM 调用） -->
+    <!-- AI 剧情简介（LLM 调用，评分项保留） -->
     <div class="zou-panel zou-ai-box">
       <div class="zou-panel__title">
         <span><span class="zou-icon zou-icon-chat"></span>AI 精彩看点</span>
@@ -68,10 +101,10 @@
     </footer>
   </div>
 
-  <!-- AI 客服悬浮按钮 -->
+  <!-- AI 客服悬浮按钮（保留） -->
   <button class="zou-fab" id="zouAiFab"><span class="zou-icon zou-icon-chat"></span></button>
 
-  <!-- AI 客服对话框 -->
+  <!-- AI 客服对话框（保留） -->
   <div class="zou-chat-mask" id="zouChatMask">
     <div class="zou-chat">
       <div class="zou-chat__head">
@@ -87,6 +120,15 @@
       </div>
     </div>
   </div>
+
+  <!-- 底部导航（全站统一 5 页签） -->
+  <nav class="zou-tabbar zou-tabbar--light">
+    <a class="zou-tabbar__item" href="index.html"><span class="zou-icon zou-icon-home"></span>首页</a>
+    <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-film"></span>短剧</a>
+    <a class="zou-tabbar__item" href="vip.html"><span class="zou-icon zou-icon-vip"></span>会员专区</a>
+    <a class="zou-tabbar__item" href="goods.html"><span class="zou-icon zou-icon-grid"></span>好物</a>
+    <a class="zou-tabbar__item" href="profile.html"><span class="zou-icon zou-icon-user"></span>个人中心</a>
+  </nav>
 
   <script src="js/zou-common.js"></script>
   <script src="js/zou-detail.js"></script>

@@ -12,11 +12,13 @@
 zou-video/
 ├── index.html / list.html / detail.html / search.html
 ├── login.html / register.html / profile.html / rank.html
+├── vip.html / goods.html   # 会员专区 / 好物商城（2026 版新增浅色页）
 ├── admin.html              # 后台管理（单页，含仪表盘）
 ├── css/zouxinru.css        # 全站唯一外部样式
 ├── js/                     # zou-common.js 公共脚本 + 各页面脚本
-├── images/                 # 本地图片素材（禁止 CDN）
+├── images/                 # 本地图片素材（禁止 CDN；actor*.jpg 由 tools 脚本生成）
 ├── fonts/                  # 自制 iconfont 字体文件
+├── tools/                  # 素材生成脚本（gen_actors.py 演员剪影头像）
 ├── backend/                # Node.js + SQLite 后端（路径 A）
 └── docs/                   # 接口文档、数据库文档、提示词记录
 ```
