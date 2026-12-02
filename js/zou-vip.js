@@ -15,9 +15,9 @@ async function zouRenderVipUser() {
   const nameEl = document.getElementById('zouVipNickname');
   const daysEl = document.getElementById('zouVipDays');
   if (!local) {
-    nameEl.innerHTML = '<a href="login.html">未登录 点击登录</a>';
-    document.getElementById('zouVipPower').textContent = '0';
-    document.getElementById('zouVipPoint').textContent = '0';
+    /* 登录门禁：未登录自动跳转登录页（鉴权拦截） */
+    zouToast('请先登录后访问会员专区');
+    setTimeout(() => { location.href = 'login.html'; }, 600);
     return;
   }
   const res = await zouFetch('/api/zou/user/info');

@@ -13,16 +13,17 @@
   const favs = JSON.parse(localStorage.getItem('zou_favs') || '[]');
   const his = JSON.parse(localStorage.getItem('zou_history') || '[]');
 
-  /* ---------- 登录态：已登录调 user/info 校验并填充；未登录显示"点击登录" ---------- */
-  if (user) {
-    const info = await zouFetch('/api/zou/user/info');
-    if (info.code === 0) {
-      document.getElementById('zouNickname').textContent = info.data.nickname || user.nickname;
-      document.getElementById('zouAvatar').src = info.data.avatar || user.avatar;
-      if (info.data.role === 'admin') document.getElementById('zouAdminEntry').style.display = 'flex';
-    }
-  } else {
-    document.getElementById('zouNickname').innerHTML = '<a href="login.html">点击登录</a>';
+  /* ---------- 登录门禁：未登录自动跳转登录页（鉴权拦截） ---------- */
+  if (!user) {
+    zouToast('请先登录后访问个人中心');
+    setTimeout(() => { location.href = 'login.html'; }, 600);
+    return;
+  }
+  const info = await zouFetch('/api/zou/user/info');
+  if (info.code === 0) {
+    document.getElementById('zouNickname').textContent = info.data.nickname || user.nickname;
+    document.getElementById('zouAvatar').src = info.data.avatar || user.avatar;
+    if (info.data.role === 'admin') document.getElementById('zouAdminEntry').style.display = 'flex';
   }
 
   /* ---------- 积分/钻石：按收藏与历史推算（演示数据） ---------- */
