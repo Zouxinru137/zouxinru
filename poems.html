@@ -186,7 +186,29 @@
       zxr_search()
     }
 
-    // 功能：Promise.all 同时请求诗词和作者两个接口，取回后渲染
+    // 功能：把诗词数组渲染到作者条和卡片列表里
+    function zxr_showData(zxr_poems, zxr_authors) {
+      console.log('诗词：', zxr_poems, '作者：', zxr_authors)
+      document.getElementById('zxr_authors').innerHTML =
+        '作者：' + zxr_authors.map(a => `<span>${a}</span>`).join('')
+      zxr_allPoems = zxr_poems
+      zxr_render(zxr_allPoems)
+    }
+
+    // 功能：从静态数据文件 db/db.json 读取数据（服务器不在线时的备用方案，
+    //       网页发布到 GitHub Pages 后也能正常显示），作者列表由前端去重生成
+    function zxr_loadFromStatic() {
+      return fetch('./db/db.json')
+        .then(zxr_res => zxr_res.json())
+        .then(zxr_data => {
+          const zxr_poems = zxr_data.poems
+          const zxr_authors = [...new Set(zxr_poems.map(item => item.author || '佚名'))]
+          zxr_showData(zxr_poems, zxr_authors)
+        })
+    }
+
+    // 功能：Promise.all 同时请求诗词和作者两个接口，取回后渲染；
+    //       本地服务器连不上时自动降级读取仓库里的静态数据文件
     Promise.all([
       fetch(zxr_api + '/api/poems'),
       fetch(zxr_api + '/api/authors')
@@ -194,20 +216,18 @@
       .then(([zxr_poemsRes, zxr_authorsRes]) =>
         Promise.all([zxr_poemsRes.json(), zxr_authorsRes.json()])
       )
-      .then(([zxr_poems, zxr_authors]) => {
-        console.log('诗词：', zxr_poems, '作者：', zxr_authors)
-        // 渲染作者列表条
-        document.getElementById('zxr_authors').innerHTML =
-          '作者：' + zxr_authors.map(a => `<span>${a}</span>`).join('')
-        zxr_allPoems = zxr_poems
-        zxr_render(zxr_allPoems)
+      .then(([zxr_poems, zxr_authors]) => zxr_showData(zxr_poems, zxr_authors))
+      .catch(err => {
+        // 本地数据服务器没启动（比如手机或别人的电脑上打开），改用静态文件
+        console.warn('本地服务器不可用，改用静态数据文件', err)
+        return zxr_loadFromStatic()
       })
       .catch(err => {
-        // 任务一：请求失败把错误显示到页面上，而不是白屏或只在控制台报错
+        // 任务一：本地服务器和静态文件都失败时，把错误显示到页面上，而不是白屏
         console.error('请求失败', err)
         const zxr_error = document.getElementById('zxr_error')
         zxr_error.style.display = 'block'
-        zxr_error.textContent = '请求失败：数据服务器没有启动，请先在 db 文件夹运行 node server.js，然后刷新本页面。'
+        zxr_error.textContent = '请求失败：数据加载失败，请检查网络后刷新本页面。'
       })
   </script>
 </body>
