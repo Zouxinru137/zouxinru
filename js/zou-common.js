@@ -6,6 +6,16 @@
  */
 'use strict';
 
+/* 全站登录门禁：除登录/注册页外，未登录打开任何页面一律先进入登录页，登录后回跳原页面 */
+(function () {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const openPages = ['login.html', 'register.html'];
+  if (!openPages.includes(page) && !localStorage.getItem('zou_token')) {
+    sessionStorage.setItem('zou_back', page + location.search);
+    location.replace('login.html');
+  }
+})();
+
 /* zouFetch：统一请求封装（自动携带 token；401 时清除登录态并跳转登录页） */
 async function zouFetch(url, options = {}) {
   const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});

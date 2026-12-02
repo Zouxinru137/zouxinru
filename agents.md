@@ -28,6 +28,7 @@ zou-video/
 - 原生 JavaScript（ES6+），禁止 Vue/React/jQuery/Bootstrap 及任何 CDN 引入。
 - 所有接口响应统一格式：`{ code, message, data }`；`code === 0` 表示成功。
 - 前端统一使用 `zouFetch()` 封装 fetch：自动携带 token，401 时跳转登录页。
+- 全站登录门禁：除登录/注册页外，未登录打开任何页面由 zou-common.js 顶部拦截跳转登录页，登录后回跳原页面（sessionStorage zou_back）。
 - 密码使用 sha256 + 盐值加密存储（高阶功能），登录态使用 token 存 localStorage。
 - 缩进 2 空格；字符串使用单引号；每完成一个功能 git commit 一次（feat/fix/docs 前缀）。
 

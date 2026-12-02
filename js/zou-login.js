@@ -115,5 +115,8 @@ document.getElementById('zouLoginBtn').addEventListener('click', async () => {
     nickname: res.data.nickname, avatar: res.data.avatar, role: res.data.role
   }));
   zouToast('登录成功，欢迎回来~');
-  setTimeout(() => { location.href = res.data.role === 'admin' ? 'admin.html' : 'profile.html'; }, 700);
+  /* 登录后进入主页面；若从被门禁拦截的页面跳来，则回跳原页面 */
+  const back = sessionStorage.getItem('zou_back');
+  sessionStorage.removeItem('zou_back');
+  setTimeout(() => { location.href = back || 'index.html'; }, 700);
 });
