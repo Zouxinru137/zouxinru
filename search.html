@@ -1,8 +1,11 @@
 <!--
-  文件名：search.html（搜索结果页）
+  文件名：search.html（搜索页）
   作者：邹欣茹  学号：24002120217
-  时间：2026-11-27
-  说明：三级项目搜索页 —— 关键词搜索接口、搜索历史（localStorage）、热门推荐词
+  时间：2026-12-02
+  说明：三级项目搜索页（2026-12-02 按腾讯视频App搜索页重构，浅色主题）——
+        返回箭头 + 大圆角搜索输入框（放大镜/麦克风）+ "搜索"文字按钮页头、
+        历史胶囊（localStorage）、榜单/找片双 tab、
+        榜单视图为横向滑动白色圆角卡（热搜HOT + 各分类榜）、找片视图为结果网格 + 热门词
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -13,39 +16,56 @@
   <link rel="stylesheet" href="fonts/zou-iconfont.css">
   <link rel="stylesheet" href="css/zouxinru.css">
 </head>
-<body>
+<body class="zou-light">
   <div class="zou-page">
-    <!-- 搜索栏 -->
-    <div class="zou-searchbar">
-      <input class="zou-searchbar__input" id="zouSearchInput" placeholder="搜索影片、演员、类型">
-      <button class="zou-btn" id="zouSearchBtn" style="height:2.375rem">搜索</button>
+    <!-- 页头：返回 + 圆角输入框 + 搜索文字按钮 -->
+    <header class="zou-search-head">
+      <span class="zou-search-head__back zou-icon zou-icon-arrow" id="zouSearchBack"></span>
+      <div class="zou-search-head__box">
+        <span class="zou-icon zou-icon-search zou-search-head__lens"></span>
+        <input class="zou-search-head__input" id="zouSearchInput" placeholder="兰香如故">
+        <span class="zou-icon zou-icon-mic zou-search-head__mic"></span>
+      </div>
+      <span class="zou-search-head__btn" id="zouSearchBtn">搜索</span>
+    </header>
+
+    <!-- 历史区：标题 + 垃圾桶清空 + 历史词胶囊 -->
+    <section class="zou-shistory">
+      <div class="zou-shistory__head">
+        <b>历史</b>
+        <span class="zou-icon zou-icon-trash zou-shistory__clear" id="zouHistoryClear" title="清空搜索历史"></span>
+      </div>
+      <div class="zou-shistory__chips" id="zouHistoryChips"></div>
+      <div class="zou-shistory__none" id="zouHistoryNone" style="display:none">暂无搜索历史</div>
+    </section>
+
+    <!-- 榜单 / 找片 tab 行 -->
+    <div class="zou-stabs" id="zouSTabs">
+      <span class="zou-stabs__item zou-stabs__item--active" data-ztab="rank">榜单</span>
+      <span class="zou-stabs__item" data-ztab="find">找片</span>
     </div>
 
-    <!-- 搜索历史 / 热门词 -->
-    <section class="zou-section" id="zouHistorySec">
-      <div class="zou-chip-head">
-        <span><span class="zou-icon zou-icon-history"></span> 搜索历史</span>
-        <span class="zou-icon zou-icon-trash" id="zouHistoryClear"></span>
-      </div>
-      <div class="zou-chips" id="zouHistoryChips"></div>
-    </section>
-    <section class="zou-section">
-      <div class="zou-chip-head"><span><span class="zou-icon zou-icon-fire"></span> 热门搜索</span></div>
-      <div class="zou-chips" id="zouHotChips"></div>
-    </section>
+    <!-- 榜单视图：横向滑动白色圆角卡（热搜HOT + 分类榜） -->
+    <div class="zou-srank" id="zouSRank"></div>
 
-    <!-- 结果区 -->
-    <section class="zou-section" id="zouResultSec" style="display:none">
-      <div class="zou-section__head">
-        <div class="zou-section__title"><span class="zou-icon zou-icon-search"></span>搜索结果</div>
-        <span class="zou-section__more" id="zouResultCount"></span>
+    <!-- 找片视图：热门词 + 搜索结果 -->
+    <div class="zou-sfind" id="zouSFind" style="display:none">
+      <section class="zou-section" id="zouHotSec">
+        <div class="zou-chip-head"><span>热门搜索</span></div>
+        <div class="zou-chips" id="zouHotChips"></div>
+      </section>
+      <section class="zou-section" id="zouResultSec" style="display:none">
+        <div class="zou-section__head">
+          <div class="zou-section__title"><span class="zou-icon zou-icon-search"></span>搜索结果</div>
+          <span class="zou-section__more" id="zouResultCount"></span>
+        </div>
+      </section>
+      <div class="zou-grid" id="zouResultGrid"></div>
+      <div class="zou-sfind__empty" id="zouResultEmpty" style="display:none">
+        <span class="zou-sfind__lens"></span>
+        <p>没有找到相关内容，换个关键词试试</p>
       </div>
-    </section>
-    <div class="zou-grid" id="zouResultGrid"></div>
-    <div class="zou-empty" id="zouResultEmpty" style="display:none">
-      <span class="zou-icon zou-icon-search"></span>没有找到相关内容，换个关键词试试
     </div>
-    <div class="zou-pagination" id="zouPager"></div>
 
     <footer class="zou-footer">
       zou视频 · 《高级网页设计I》三级项目<br>
@@ -54,7 +74,7 @@
   </div>
 
   <!-- 底部导航（全站统一 5 页签） -->
-  <nav class="zou-tabbar">
+  <nav class="zou-tabbar zou-tabbar--light">
     <a class="zou-tabbar__item" href="index.html"><span class="zou-icon zou-icon-home"></span>首页</a>
     <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-film"></span>短剧</a>
     <a class="zou-tabbar__item" href="vip.html"><span class="zou-icon zou-icon-vip"></span>会员专区</a>

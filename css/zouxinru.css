@@ -1095,3 +1095,122 @@ body.zou-light .zou-chat__input { background: #f4f5f7; color: #333; }
 .zou-btn--fav { background: #f4f5f7; color: #222; }
 .zou-btn--playbig { background: linear-gradient(90deg, #ff9a2e, #ff5218); color: #fff; }
 .zou-dsectitle { padding: 1rem 0.875rem 0; font-size: 1rem; font-weight: 800; }
+
+/* ==========================================================
+   16. 搜索页 2026 版（图8：浅色 App 搜索页：返回箭头+圆角输入框(麦克风)+"搜索"、
+       历史胶囊、榜单/找片 tab、榜单横滑白卡（热搜HOT+分类榜）、找片结果与热门词）
+   ========================================================== */
+
+/* ---------- 16.1 页头 ---------- */
+.zou-search-head {
+  display: flex; align-items: center; gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(247, 248, 250, 0.96);
+  backdrop-filter: blur(0.4rem);
+}
+.zou-search-head__back { flex-shrink: 0; font-size: 1.25rem; color: #222; transform: rotate(180deg); padding: 0.25rem; transition: transform 0.15s ease; }
+.zou-search-head__back:active { transform: rotate(180deg) scale(0.85); }
+.zou-search-head__box {
+  flex: 1; min-width: 0; height: 2.375rem;
+  display: flex; align-items: center; gap: 0.4375rem;
+  padding: 0 0.75rem; background: #eceef1; border-radius: 1.1875rem;
+  transition: box-shadow 0.2s ease;
+}
+.zou-search-head__box:focus-within { box-shadow: 0 0 0 0.0625rem rgba(255, 127, 41, 0.35); }
+.zou-search-head__lens { font-size: 0.875rem; color: #9a9a9a; }
+.zou-search-head__input { flex: 1; min-width: 0; font-size: 0.875rem; color: #222; }
+.zou-search-head__input::placeholder { color: #9a9a9a; }
+.zou-search-head__mic { flex-shrink: 0; font-size: 1.0625rem; color: #7a7f88; }
+.zou-search-head__btn { flex-shrink: 0; font-size: 0.9375rem; font-weight: 700; color: var(--zou-accent); padding: 0.25rem 0.125rem; }
+.zou-search-head__btn:active { opacity: 0.7; }
+
+/* ---------- 16.2 历史区 ---------- */
+.zou-shistory { padding: 0.875rem 0.875rem 0.25rem; }
+.zou-shistory__head { display: flex; align-items: center; justify-content: space-between; }
+.zou-shistory__head b { font-size: 1.0625rem; font-weight: 800; color: #1f1f1f; }
+.zou-shistory__clear { font-size: 0.9375rem; color: #9a9a9a; padding: 0.25rem; }
+.zou-shistory__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.zou-shistory__none { margin-top: 0.75rem; font-size: 0.8125rem; color: #b3b7bf; }
+
+/* 历史词/热门词浅灰圆角胶囊（浅色主题覆盖） */
+body.zou-light .zou-chip { background: #eceef1; color: #333; }
+body.zou-light .zou-chip:active { background: #e0e3e8; color: #333; }
+
+/* ---------- 16.3 榜单 / 找片 tab 行 ---------- */
+.zou-stabs { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 0.875rem 0.5rem; }
+.zou-stabs__item {
+  position: relative; font-size: 0.9375rem; color: #9a9a9a;
+  padding-bottom: 0.4375rem; transition: all 0.25s ease;
+}
+.zou-stabs__item--active { font-size: 1.0625rem; font-weight: 800; color: #111; }
+.zou-stabs__item--active::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0;
+  width: 1.25rem; height: 0.1875rem; border-radius: 0.125rem;
+  background: var(--zou-accent);
+}
+
+/* ---------- 16.4 榜单视图：横向滑动白色圆角卡 ---------- */
+.zou-srank { display: flex; gap: 0.75rem; padding: 0.625rem 0.875rem 0.875rem; overflow-x: auto; }
+.zou-srank__card {
+  flex: 0 0 86%; background: #fff; border-radius: 0.875rem;
+  padding: 0.875rem 0.875rem 0.375rem;
+  box-shadow: 0 0.125rem 0.625rem rgba(17, 24, 39, 0.05);
+}
+.zou-srank__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; }
+.zou-srank__head b { font-size: 1.0625rem; font-weight: 800; color: #222; }
+.zou-srank__head .zou-icon { font-size: 0.75rem; color: #bfc3ca; }
+/* 热搜HOT：红橙渐变标题字 + HOT 小标 */
+.zou-srank__head--hot b,
+.zou-srank__head--hot .zou-srank__hot {
+  background: linear-gradient(90deg, #ff3c3c, #ff7a00);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.zou-srank__hot { font-style: normal; font-size: 0.75rem; font-weight: 800; margin-left: 0.3125rem; }
+/* 编号列表行 */
+.zou-srank__row { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0; }
+.zou-srank__no {
+  flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 0.375rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8125rem; font-weight: 800; font-style: normal; color: #b6bac2;
+}
+.zou-srank__no--1 { background: linear-gradient(135deg, #ff4747, #e6272e); color: #fff; }
+.zou-srank__no--2 { background: linear-gradient(135deg, #ff8b2c, #ff6a00); color: #fff; }
+.zou-srank__no--3 { background: linear-gradient(135deg, #ffc12c, #ffa000); color: #fff; }
+.zou-srank__poster { flex-shrink: 0; width: 3.75rem; height: 5rem; object-fit: cover; border-radius: 0.5rem; background: #f0f1f4; }
+.zou-srank__info { flex: 1; min-width: 0; }
+.zou-srank__title {
+  display: block; font-size: 0.9375rem; font-weight: 700; color: #222;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.zou-srank__badges { display: flex; gap: 0.375rem; margin-top: 0.3125rem; overflow: hidden; }
+.zou-srank__badge {
+  flex-shrink: 0; font-style: normal; font-size: 0.6875rem; line-height: 1.5;
+  color: var(--zou-accent); border: 0.0625rem solid var(--zou-accent);
+  border-radius: 0.75rem; padding: 0 0.4375rem; white-space: nowrap;
+}
+.zou-srank__meta {
+  display: block; margin-top: 0.3125rem; font-size: 0.75rem; color: #9a9a9a;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------- 16.5 找片视图：结果网格浅色覆盖 + 空状态放大镜 ---------- */
+body.zou-light .zou-section__title { color: #222; }
+body.zou-light .zou-section__more { color: #999; }
+body.zou-light .zou-chip-head { color: #1f1f1f; }
+body.zou-light .zou-card { background: #fff; box-shadow: 0 0.125rem 0.625rem rgba(17, 24, 39, 0.06); }
+body.zou-light .zou-card__title { color: #222; }
+body.zou-light .zou-card__desc { color: #999; }
+.zou-sfind { padding-bottom: 0.875rem; }
+.zou-sfind__empty { text-align: center; padding: 2.75rem 0 1.5rem; color: #9a9a9a; font-size: 0.8125rem; }
+/* CSS 画放大镜：圆环镜片 + 45° 镜柄 */
+.zou-sfind__lens {
+  position: relative; display: block;
+  width: 3.5rem; height: 3.5rem; margin: 0 auto 0.875rem;
+  border: 0.3125rem solid #d9dde3; border-radius: 50%;
+}
+.zou-sfind__lens::after {
+  content: ''; position: absolute; right: -1.125rem; bottom: -0.375rem;
+  width: 1.625rem; height: 0.375rem; border-radius: 0.25rem;
+  background: #d9dde3; transform: rotate(45deg);
+}
