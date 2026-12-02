@@ -378,3 +378,62 @@ body {
 }
 .history-item .txt { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-dim); }
 .footer { text-align: center; color: #5c6278; font-size: 12px; padding: 26px 0 34px; }
+
+/* ============ 移动端适配（≤768px） ============ */
+@media (max-width: 768px) {
+  /* 导航 */
+  .navbar { gap: 14px; padding: 12px 4%; }
+  .logo { font-size: 19px; }
+  .navbar a.link { font-size: 13px; }
+  .navbar .user-chip { display: none; }
+
+  /* 首页 Hero 与卡片 */
+  .hero { margin: 12px 4%; height: 260px; border-radius: 12px; }
+  .hero-inner { left: 24px; max-width: calc(100% - 48px); }
+  .hero h1 { font-size: 23px; }
+  .hero p { font-size: 13px; margin-bottom: 16px; }
+  .hero .btn { padding: 9px 18px; font-size: 13px; }
+  .hero .btn.ghost { margin-left: 8px; }
+  .section { padding: 20px 4%; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .section-head h2 { font-size: 17px; }
+  .tab { padding: 6px 13px; font-size: 12.5px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card .poster { height: 190px; }
+  .card .title { font-size: 13.5px; }
+
+  /* 聊天页：会话面板收窄 */
+  .session-panel { width: 96px; }
+  .session-panel .panel-head { padding: 12px 8px; font-size: 13px; flex-direction: column; gap: 8px; align-items: stretch; }
+  .session-panel .panel-head .btn-small { padding: 6px 0; font-size: 12px; text-align: center; }
+  .session-item { font-size: 12px; padding: 9px 6px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .session-item .title { white-space: normal; font-size: 12px; line-height: 1.4; }
+  .session-item .ops { display: flex; }
+  .chat-history { padding: 14px 4%; gap: 12px; }
+  .bubble-row { max-width: 94%; }
+  .bubble { font-size: 13.5px; padding: 10px 13px; }
+  .avatar { width: 30px; height: 30px; font-size: 14px; }
+  .chat-input-area { padding: 10px 4% 14px; }
+  .input-box { padding: 9px 12px; }
+  .input-box textarea { font-size: 14px; }
+  .input-box .send-btn { padding: 8px 16px; }
+
+  /* 影评分析页 */
+  .review-layout { padding: 22px 4% 40px; }
+  .review-layout h1 { font-size: 21px; }
+  .review-layout .sub { font-size: 12.5px; margin-bottom: 18px; }
+  .review-card { padding: 16px; }
+  .review-card textarea { height: 110px; font-size: 13.5px; }
+  .analyze-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .analyze-row .btn { width: 100%; text-align: center; }
+  .result-grid { grid-template-columns: 1fr; }
+  .history-item { flex-wrap: wrap; }
+  .footer { padding: 18px 0 26px; }
+}
+
+/* 超小屏（≤380px） */
+@media (max-width: 380px) {
+  .grid { grid-template-columns: 1fr; }
+  .card .poster { height: 220px; }
+  .hero h1 { font-size: 20px; }
+}
