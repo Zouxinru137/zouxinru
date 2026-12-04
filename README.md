@@ -25,8 +25,8 @@
    node backend/zou-seed.js    # 首次运行：建库并写入测试数据
    node backend/server.js      # 启动服务，端口 3000
    ```
-3. 浏览器访问 `http://localhost:3000/index.html`（建议 Chrome DevTools 手机模拟 375px）
-4. 后台管理：`http://localhost:3000/admin.html`（管理员账号 admin / 密码 zou123456）
+3. 浏览器访问 `http://localhost:8217/index.html`（建议 Chrome DevTools 手机模拟 375px）
+4. 后台管理：`http://localhost:8217/admin.html`（管理员账号 admin / 密码 zou123456）
 5. 测试账号：zoulin / 123456（普通用户，已注册）
 
 ## 发布链接

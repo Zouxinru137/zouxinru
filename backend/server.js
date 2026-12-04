@@ -13,7 +13,7 @@ const { DatabaseSync } = require('node:sqlite');
 
 const app = express();
 const db = new DatabaseSync(path.join(__dirname, 'video.sqlite'));
-const PORT = 3000;
+const PORT = 8217;
 const TOKEN_TTL = 7 * 24 * 3600 * 1000; // token 有效期 7 天
 
 app.use(express.json());

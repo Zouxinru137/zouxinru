@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8">
+<title>接口测试记录（5 组真实请求）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111318;color:#e8e8ea;font:14px/1.7 "Microsoft YaHei",sans-serif;padding:28px 34px;max-width:1080px;margin:0 auto}
+h1{font-size:20px;color:#ff8a00;margin-bottom:6px}h2{font-size:16px;color:#ffb14e;margin:22px 0 10px;border-left:3px solid #ff8a00;padding-left:10px}
+h3{font-size:14px;color:#cfd3dc;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12.5px}
+th{background:#1c1f27;color:#ffb14e;padding:7px 9px;text-align:left;border:1px solid #2a2e38}
+td{padding:6px 9px;border:1px solid #2a2e38;color:#d5d8de}
+tr:nth-child(even) td{background:#16181f}
+code,pre{font-family:Consolas,monospace}
+pre{background:#1c1f27;border:1px solid #2a2e38;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:12px;line-height:1.6;color:#cfe3ff;margin:8px 0 16px}
+.tag{display:inline-block;background:#2a2410;color:#ffb14e;border:1px solid #6e5a1e;border-radius:4px;padding:1px 8px;font-size:11px;margin-right:6px}
+.ok{color:#5ad19b}.warn{color:#ffb14e}.sub{color:#8b90a0;font-size:12px}
+ul{margin:6px 0 16px 22px}li{margin:3px 0}
+.badge{display:inline-block;min-width:34px;text-align:center;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:bold}
+.b200{background:#12321f;color:#5ad19b}.b401{background:#3a1d1d;color:#ff7a7a}
+</style></head><body><h1>接口测试记录（5 组真实请求）</h1><p class="sub">来源：对 http://localhost:8217 的真实请求记录（等价于 Apifox 测试）</p><h2>影片列表 <span class="badge b200">200</span>
+    <span class="tag">GET</span><code class="sub">/api/zou/video/list?page=1&size=3</code></h2>
+    <h3>响应 <span class="ok">code=0 成功</span></h3>
+    <pre>{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "total": 25,
+    "page": 1,
+    "size": 3,
+    "list": [
+      {
+        "id": 3,
+        "title": "庆余年第二季",
+        "cover": "images/cover3.jpg",
+        "score": 8,
+        "tags": "古装,权谋",
+        "episodes": "36集全",
+        "plays": 9958012,
+        "year": 2024,
+        "area": "中国大陆",
+        "cname": "电视剧"
+      },
+      {
+        "id": 1,
+        "title": "三体电视剧版",
+        "cover": "images/cover1.jpg",
+        "score": 8.7,
+        "tags": "科幻,悬疑",
+        "episodes": "30集全",
+        "plays": 9823002,
+        "year": 2023,
+        "area": "中国大陆",
+        "cname": "电视剧"
+      },
+      {
+        "id": 13,
+        "title": "斗罗大陆动画版",
+        "cover": "images/cover13.jpg",
+        "score": 8,
+        "tags": "玄幻,热血",
+        "episodes": "更新至268集",
+        "plays": 9345004,
+        "year": 2021,
+        "area": "中国大陆",
+        "cname":</pre><h2>影片详情 <span class="badge b200">200</span>
+    <span class="tag">GET</span><code class="sub">/api/zou/video/detail?id=3</code></h2>
+    <h3>响应 <span class="ok">code=0 成功</span></h3>
+    <pre>{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "id": 3,
+    "title": "庆余年第二季",
+    "cid": 1,
+    "cover": "images/cover3.jpg",
+    "score": 8,
+    "actors": "张若昀,李沁,陈道明",
+    "director": "孙皓",
+    "year": 2024,
+    "area": "中国大陆",
+    "episodes": "36集全",
+    "tags": "古装,权谋",
+    "plays": 9958013,
+    "summary": "范闲历经生死劫难回到京都，在朝堂与江湖的夹缝中继续前行，家国天下的棋局越下越大，他能否守住心中道义？",
+    "status": 1,
+    "created_at": "2026-11-22 08:57:19",
+    "cname": "电视剧",
+    "comments": [
+      {
+        "id": 4,
+        "content": "剧情节奏比第一季更好，范闲成长了。",
+        "created_at": "2026-11-26 09:20:00",
+        "nickname": "科幻迷李强",
+        "avatar": "images/avatar.png"
+      }
+    ],
+    "related": [
+      {
+        "id": 1,
+        "title": "三体电视剧版",
+        "cover": "images/cover1.jpg",
+        "score": 8.7,
+        "plays": 9823002
+      },
+      {
+        "id": 5,
+        "title": "狂飙",
+        "cover": "images/cover5</pre><h2>搜索接口 <span class="badge b200">200</span>
+    <span class="tag">GET</span><code class="sub">/api/zou/video/search?keyword=%E4%B8%89%E4%BD%93&page=1&size=3</code></h2>
+    <h3>响应 <span class="ok">code=0 成功</span></h3>
+    <pre>{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "total": 0,
+    "page": 1,
+    "size": 3,
+    "list": []
+  }
+}</pre><h2>用户登录 <span class="badge b200">200</span>
+    <span class="tag">POST</span><code class="sub">/api/zou/user/login</code></h2>
+    <h3>响应 <span class="ok">code=0 成功</span></h3>
+    <pre>{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "976407cf99c427676e231fbac7d685cc70908ee656851e35",
+    "id": 1,
+    "username": "admin",
+    "nickname": "管理员",
+    "avatar": "images/avatar.png",
+    "role": "admin"
+  }
+}</pre><h2>无 token 访问管理接口（401 拦截） <span class="badge b401">200</span>
+    <span class="tag">POST</span><code class="sub">/api/zou/admin/video/add</code></h2>
+    <h3>响应 <span class="warn">code=401（未登录）</span></h3>
+    <pre>{
+  "code": 401,
+  "message": "未登录",
+  "data": null
+}</pre></body></html>
