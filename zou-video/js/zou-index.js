@@ -109,11 +109,11 @@ function zouParticles() {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let W, H, parts;
-  function resize() {
+  function zouResize() {
     W = canvas.width = canvas.offsetWidth;
     H = canvas.height = canvas.offsetHeight;
   }
-  function create() {
+  function zouCreate() {
     parts = Array.from({ length: 36 }, () => ({
       x: Math.random() * W, y: Math.random() * H,
       r: Math.random() * 1.8 + 0.6,
@@ -121,7 +121,7 @@ function zouParticles() {
       a: Math.random() * 0.16 + 0.04
     }));
   }
-  function step() {
+  function zouStep() {
     ctx.clearRect(0, 0, W, H);
     for (const p of parts) {
       p.x += p.vx; p.y += p.vy;
@@ -132,10 +132,10 @@ function zouParticles() {
       ctx.fillStyle = `rgba(255, 165, 90, ${p.a})`;
       ctx.fill();
     }
-    requestAnimationFrame(step);
+    requestAnimationFrame(zouStep);
   }
-  resize(); create(); step();
-  window.addEventListener('resize', () => { resize(); create(); });
+  zouResize(); zouCreate(); zouStep();
+  window.addEventListener('resize', () => { zouResize(); zouCreate(); });
 }
 
 zouCarousel.init();
