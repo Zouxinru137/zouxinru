@@ -3,8 +3,8 @@
  * 作者：邹欣茹  学号：24002120217
  * 时间：2026-11-27
  * 说明：后台管理脚本 —— 管理员鉴权拦截（未登录/非管理员跳转登录页），
- *       仪表盘 ECharts（统计接口真实数据）、影片/分类/用户三实体
- *       列表（搜索 + 分页）与新增、编辑、删除（全部要求 token）
+ *       仪表盘图表（Canvas 2D 手绘，零第三方依赖，统计接口真实数据）、
+ *       影片/分类/用户三实体列表（搜索 + 分页）与新增、编辑、删除（全部要求 token）
  */
 'use strict';
 
@@ -33,7 +33,149 @@ document.getElementById('zouAdminLogout').addEventListener('click', async () => 
   location.href = 'login.html';
 });
 
-/* ---------- 仪表盘图表（数据来自 /api/zou/admin/stat/overview） ---------- */
+/* ---------- 仪表盘图表（Canvas 2D 手绘，数据来自 /api/zou/admin/stat/overview，不写死） ---------- */
+const zouChartCache = { cat: null, daily: null }; // 最近一次图表数据（resize 重绘用）
+
+/** zouSetupCanvas：canvas 高清适配（devicePixelRatio 缩放），返回 2D 上下文与 CSS 尺寸 */
+function zouSetupCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+/** zouNiceScale：计算 y 轴上限与整数刻度步长（等价 ECharts minInterval:1 坐标轴自动取整） */
+function zouNiceScale(max, ticks = 4) {
+  if (max <= 0) max = 1;
+  const raw = max / ticks;
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const base = raw / pow;
+  const step = Math.max(1, (base <= 1 ? 1 : base <= 2 ? 2 : base <= 5 ? 5 : 10) * pow);
+  const yMax = Math.ceil(max / step) * step;
+  return { yMax, step };
+}
+
+/** zouGrid：绘制深色主题网格（#232e45）、坐标轴刻度标签（#8b94a8），返回绘图区 */
+function zouGrid(ctx, w, h, labels, yMax, step) {
+  const x0 = 34, x1 = w - 12, y0 = 16, y1 = h - 24;
+  const n = Math.round(yMax / step) + 1;
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = '10px sans-serif';
+  // 横向网格线 + y 轴刻度
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const y = y1 - (y1 - y0) * t;
+    ctx.strokeStyle = '#232e45';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x0, y);
+    ctx.lineTo(x1, y);
+    ctx.stroke();
+    ctx.fillStyle = '#8b94a8';
+    ctx.fillText(String(yMax * t), x0 - 6, y);
+  }
+  // x 轴刻度标签
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  const slot = (x1 - x0) / labels.length;
+  labels.forEach((lb, i) => {
+    ctx.fillStyle = '#8b94a8';
+    ctx.fillText(String(lb), x0 + slot * (i + 0.5), y1 + 6);
+  });
+  return { x0, x1, y0, y1, slot };
+}
+
+/** zouDrawBarChart：柱状图（各分类影片数量）——橙色 #ff7f29 渐变柱体、顶部圆角 */
+function zouDrawBarChart(canvas, labels, values) {
+  const { ctx, w, h } = zouSetupCanvas(canvas);
+  const { yMax, step } = zouNiceScale(Math.max(...values, 1));
+  const g = zouGrid(ctx, w, h, labels, yMax, step);
+  const barW = Math.min(18, g.slot * 0.5);
+  values.forEach((v, i) => {
+    const cx = g.x0 + g.slot * (i + 0.5);
+    const bh = (g.y1 - g.y0) * (v / yMax);
+    const x = cx - barW / 2;
+    const y = g.y1 - bh;
+    const grad = ctx.createLinearGradient(0, y, 0, g.y1);
+    grad.addColorStop(0, '#ff7f29');
+    grad.addColorStop(1, '#ff5f1f');
+    ctx.fillStyle = grad;
+    const r = Math.min(6, barW / 2, bh);
+    ctx.beginPath();
+    ctx.moveTo(x, g.y1);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.arcTo(x + barW, y, x + barW, y + r, r);
+    ctx.lineTo(x + barW, g.y1);
+    ctx.closePath();
+    ctx.fill();
+  });
+}
+
+/** zouDrawLineChart：折线图（近 7 天新增影片）——蓝紫 #4f7cf0 平滑折线 + 数据点 + 渐变面积 */
+function zouDrawLineChart(canvas, labels, values) {
+  const { ctx, w, h } = zouSetupCanvas(canvas);
+  const { yMax, step } = zouNiceScale(Math.max(...values, 1));
+  const g = zouGrid(ctx, w, h, labels, yMax, step);
+  const pts = values.map((v, i) => ({
+    x: g.x0 + (g.x1 - g.x0) * (values.length === 1 ? 0.5 : i / (values.length - 1)),
+    y: g.y1 - (g.y1 - g.y0) * (v / yMax)
+  }));
+  // 渐变面积（等价 ECharts areaStyle LinearGradient）
+  const area = ctx.createLinearGradient(0, g.y0, 0, g.y1);
+  area.addColorStop(0, 'rgba(79,124,240,0.35)');
+  area.addColorStop(1, 'rgba(79,124,240,0)');
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, g.y1);
+  pts.forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(pts[pts.length - 1].x, g.y1);
+  ctx.closePath();
+  ctx.fillStyle = area;
+  ctx.fill();
+  // 平滑折线（二次贝塞尔曲线经过相邻点中点）
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const xc = (pts[i].x + pts[i + 1].x) / 2;
+    const yc = (pts[i].y + pts[i + 1].y) / 2;
+    ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+  }
+  ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+  ctx.strokeStyle = '#4f7cf0';
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  // 数据点（卡片底色描边，深色主题下清晰可见）
+  pts.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#4f7cf0';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#141c2e';
+    ctx.stroke();
+  });
+}
+
+/** zouDrawCharts：按缓存数据重绘两张图表 */
+function zouDrawCharts() {
+  if (zouChartCache.cat) {
+    zouDrawBarChart(document.getElementById('zouChartCat'),
+      zouChartCache.cat.map(c => c.label), zouChartCache.cat.map(c => c.value));
+  }
+  if (zouChartCache.daily) {
+    zouDrawLineChart(document.getElementById('zouChartDaily'),
+      zouChartCache.daily.map(c => c.label), zouChartCache.daily.map(c => c.value));
+  }
+}
+
 async function zouInitCharts() {
   const res = await zouFetch('/api/zou/admin/stat/overview');
   if (res.code !== 0) return;
@@ -43,36 +185,11 @@ async function zouInitCharts() {
   document.getElementById('zouStatCmt').textContent = s.counts.comment;
   document.getElementById('zouStatPlays').textContent = zouFmtPlays(s.counts.totalPlays);
 
-  // 柱状图：各分类影片数量
-  const chartCat = echarts.init(document.getElementById('zouChartCat'));
-  chartCat.setOption({
-    backgroundColor: 'transparent',
-    grid: { left: 40, right: 16, top: 24, bottom: 28 },
-    xAxis: { type: 'category', data: s.byCategory.map(c => c.name), axisLabel: { color: '#8b94a8' }, axisLine: { lineStyle: { color: '#232e45' } } },
-    yAxis: { type: 'value', axisLabel: { color: '#8b94a8' }, splitLine: { lineStyle: { color: '#232e45' } } },
-    series: [{
-      type: 'bar', data: s.byCategory.map(c => c.value), barWidth: 18,
-      itemStyle: { borderRadius: 6, color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#ff7f29' }, { offset: 1, color: '#ff5f1f' }]) }
-    }],
-    tooltip: { trigger: 'axis' }
-  });
-
-  // 折线图：近 7 天新增影片
-  const chartDaily = echarts.init(document.getElementById('zouChartDaily'));
-  chartDaily.setOption({
-    backgroundColor: 'transparent',
-    grid: { left: 40, right: 16, top: 24, bottom: 28 },
-    xAxis: { type: 'category', data: s.daily.days, axisLabel: { color: '#8b94a8' }, axisLine: { lineStyle: { color: '#232e45' } } },
-    yAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#8b94a8' }, splitLine: { lineStyle: { color: '#232e45' } } },
-    series: [{
-      type: 'line', data: s.daily.values, smooth: true,
-      lineStyle: { color: '#4f7cf0', width: 3 },
-      itemStyle: { color: '#4f7cf0' },
-      areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(79,124,240,0.35)' }, { offset: 1, color: 'rgba(79,124,240,0)' }]) }
-    }],
-    tooltip: { trigger: 'axis' }
-  });
-  window.addEventListener('resize', () => { chartCat.resize(); chartDaily.resize(); });
+  // 缓存统计数据并手绘图表，窗口 resize 时重绘
+  zouChartCache.cat = s.byCategory.map(c => ({ label: c.name, value: c.value }));
+  zouChartCache.daily = s.daily.days.map((d, i) => ({ label: d, value: s.daily.values[i] }));
+  zouDrawCharts();
+  window.addEventListener('resize', zouDrawCharts);
 }
 
 /* ---------- 实体管理（video / category / user） ---------- */

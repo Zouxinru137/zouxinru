@@ -1,20 +1,9 @@
 {
   "name": "zou-video",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "description": "三级项目 zou 视频站（零第三方依赖，Node 内置模块实现）",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node backend/server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "echarts": "^5.5.1",
-    "express": "^5.3.0"
-  }
+  "type": "commonjs"
 }

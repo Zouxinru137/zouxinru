@@ -3,8 +3,8 @@
   作者：邹欣茹  学号：24002120217
   时间：2026-11-27
   说明：三级项目后台管理 —— 页面加载校验管理员登录态（未登录跳转/拦截），
-        仪表盘（ECharts，数据来自统计接口）、视频/分类/用户三实体的
-        增删改查 + 搜索 + 分页
+        仪表盘（Canvas 2D 手绘图表，零第三方依赖，数据来自统计接口）、
+        视频/分类/用户三实体的增删改查 + 搜索 + 分页
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -38,11 +38,11 @@
     <!-- 仪表盘图表（数据来自统计接口，不写死） -->
     <div class="zou-chart-box">
       <div class="zou-panel__title"><span><span class="zou-icon zou-icon-chart"></span>各分类影片数量</span></div>
-      <div class="zou-chart" id="zouChartCat"></div>
+      <canvas class="zou-chart" id="zouChartCat"></canvas>
     </div>
     <div class="zou-chart-box">
       <div class="zou-panel__title"><span><span class="zou-icon zou-icon-history"></span>近 7 天新增影片</span></div>
-      <div class="zou-chart" id="zouChartDaily"></div>
+      <canvas class="zou-chart" id="zouChartDaily"></canvas>
     </div>
 
     <!-- 实体管理 tab -->
@@ -82,7 +82,6 @@
     </div>
   </div>
 
-  <script src="js/echarts.min.js"></script>
   <script src="js/zou-common.js"></script>
   <script src="js/zou-admin.js"></script>
 </body>
