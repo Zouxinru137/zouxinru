@@ -30,7 +30,7 @@
 
 ## 发布链接
 - 仓库主页（Git 发布，公开可 clone）：https://github.com/Zouxinru137/zouxinru
-- 网页访问（GitHub Pages 静态演示，接口需本地启动）：https://zouxinru137.github.io/zouxinru/
+- 网页访问（GitHub Pages 静态演示，接口需本地启动）：https://zouxinru137.github.io/zouxinru/zou-video/index.html
 
 ## 页面清单
 | 页面 | 文件 | 说明 |
