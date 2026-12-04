@@ -1,0 +1,1216 @@
+/*
+ * 文件名：zouxinru.css
+ * 作者：邹欣茹  学号：24002120217
+ * 时间：2026-11-27
+ * 说明：《高级网页设计I》三级项目全站唯一外部样式（移动端暗色主题）
+ *       rem 方案：html 字号 = 100vw / 23.4375，即 375px 视口下 1rem = 16px
+ */
+
+/* ========== 1. 变量与重置 ========== */
+:root {
+  --zou-bg: #0b111f;            /* 页面背景 */
+  --zou-card: #141c2e;          /* 卡片背景 */
+  --zou-card2: #1a2438;         /* 次级卡片背景 */
+  --zou-line: #232e45;          /* 分割线 */
+  --zou-text: #e9edf5;          /* 主文字 */
+  --zou-sub: #8b94a8;           /* 次文字 */
+  --zou-accent: #ff7f29;        /* 主题橙 */
+  --zou-accent2: #ff5f1f;       /* 深橙 */
+  --zou-blue: #4f7cf0;          /* 辅助蓝 */
+  --zou-radius: 0.625rem;       /* 圆角 */
+  --zou-header-h: 3rem;         /* 页头高度 */
+  --zou-tabbar-h: 3.25rem;      /* 底部导航高度 */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: calc(100vw / 23.4375); }
+@media (min-width: 480px) { html { font-size: 20.5px; } }  /* 桌面预览时锁定 */
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--zou-bg);
+  color: var(--zou-text);
+  font-size: 0.875rem;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+button, input, textarea, select { font: inherit; color: inherit; outline: none; border: none; background: none; }
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* 页面骨架：内容区 + 底部导航留白 */
+.zou-page { min-height: 100vh; padding-bottom: calc(var(--zou-tabbar-h) + 0.75rem); }
+
+/* ========== 2. 页头 ========== */
+.zou-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--zou-header-h);
+  display: flex; align-items: center;
+  padding: 0 0.875rem; gap: 0.75rem;
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease;   /* 动画1：header 吸顶变色 transition */
+}
+.zou-header.zou-header--solid {
+  background: rgba(11, 17, 31, 0.92);
+  box-shadow: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(0.4rem);
+}
+.zou-header__logo {
+  display: flex; align-items: center; gap: 0.375rem;
+  font-size: 1.125rem; font-weight: 700; color: var(--zou-accent);
+}
+.zou-header__logo .zou-icon { font-size: 1.25rem; }
+.zou-header__search {
+  flex: 1; height: 2rem;
+  display: flex; align-items: center; gap: 0.375rem;
+  padding: 0 0.625rem;
+  background: rgba(255, 255, 255, 0.08); border-radius: 1rem;
+  color: var(--zou-sub); font-size: 0.75rem;
+  transition: background 0.2s ease;
+}
+.zou-header__search:active { background: rgba(255, 255, 255, 0.15); }
+.zou-header__avatar { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 0.0625rem solid rgba(255,255,255,0.25); }
+
+/* ========== 3. 底部导航 ========== */
+.zou-tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  height: var(--zou-tabbar-h);
+  display: flex;
+  background: rgba(16, 22, 38, 0.96);
+  border-top: 0.0625rem solid var(--zou-line);
+  backdrop-filter: blur(0.4rem);
+}
+.zou-tabbar__item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem;
+  color: var(--zou-sub); font-size: 0.625rem;
+  transition: color 0.25s ease;
+}
+.zou-tabbar__item .zou-icon { font-size: 1.375rem; }
+.zou-tabbar__item.zou-tabbar__item--active { color: var(--zou-accent); }
+
+/* ========== 4. 通用组件 ========== */
+.zou-section { padding: 0.875rem; }
+.zou-section__head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.zou-section__title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 0.375rem; }
+.zou-section__title .zou-icon { color: var(--zou-accent); font-size: 1rem; }
+.zou-section__more { color: var(--zou-sub); font-size: 0.75rem; display: flex; align-items: center; gap: 0.125rem; }
+
+.zou-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+  height: 2.5rem; padding: 0 1.25rem;
+  border-radius: var(--zou-radius);
+  background: var(--zou-accent); color: #fff;
+  font-size: 0.9375rem; font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.zou-btn:active { transform: scale(0.96); opacity: 0.9; }
+.zou-btn--ghost { background: transparent; border: 0.0625rem solid var(--zou-accent); color: var(--zou-accent); }
+.zou-btn--block { width: 100%; }
+.zou-btn--disabled { opacity: 0.4; pointer-events: none; }
+
+.zou-tag {
+  display: inline-block; padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem; font-size: 0.6875rem;
+  background: rgba(255, 127, 41, 0.14); color: var(--zou-accent);
+}
+.zou-score { color: var(--zou-accent); font-weight: 700; }
+
+.zou-empty { text-align: center; color: var(--zou-sub); padding: 3rem 0; font-size: 0.8125rem; }
+.zou-empty .zou-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; opacity: 0.4; }
+
+/* 加载动画（本地 GIF 动图 + 备用旋转图标动画） */
+.zou-loading { text-align: center; color: var(--zou-sub); padding: 1.5rem 0; font-size: 0.75rem; }
+.zou-loading__img { width: 1.375rem; height: 1.375rem; vertical-align: -0.375rem; margin-right: 0.25rem; }
+.zou-loading .zou-icon { display: inline-block; animation: zou-spin 1s linear infinite; }
+@keyframes zou-spin { to { transform: rotate(360deg); } }
+
+/* toast 提示 */
+.zou-toast {
+  position: fixed; left: 50%; bottom: 22%; z-index: 300;
+  transform: translateX(-50%);
+  padding: 0.625rem 1.125rem;
+  background: rgba(20, 28, 46, 0.95); border: 0.0625rem solid var(--zou-line);
+  border-radius: 0.5rem; font-size: 0.8125rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5);
+  animation: zou-fade-up 0.25s ease;
+  max-width: 70vw; text-align: center;
+}
+
+/* ========== 5. 首页：canvas 粒子背景 + 轮播 ========== */
+.zou-canvas-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.zou-hero { position: relative; overflow: hidden; padding-bottom: 0.75rem; }
+
+.zou-carousel { position: relative; margin: calc(var(--zou-header-h)) 0.875rem 0; border-radius: var(--zou-radius); overflow: hidden; }
+.zou-carousel__track { display: flex; transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.zou-carousel__item { flex: 0 0 100%; position: relative; }
+.zou-carousel__item img { width: 100%; height: 11.25rem; object-fit: cover; }
+.zou-carousel__caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.75rem 0.875rem 0.625rem;
+  background: linear-gradient(transparent, rgba(5, 8, 15, 0.85));
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.zou-carousel__title { font-size: 0.9375rem; font-weight: 600; }
+.zou-carousel__meta { font-size: 0.6875rem; color: var(--zou-sub); margin-top: 0.125rem; }
+.zou-carousel__dots { position: absolute; right: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.375rem; }
+.zou-carousel__dot {
+  width: 0.375rem; height: 0.375rem; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.zou-carousel__dot--active { background: var(--zou-accent); width: 1rem; border-radius: 0.1875rem; animation: zou-breathe 1.8s ease-in-out infinite; }
+/* 动画2：指示点呼吸 animation */
+@keyframes zou-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 127, 41, 0.5); }
+  50% { box-shadow: 0 0 0 0.3rem rgba(255, 127, 41, 0.18); }
+}
+
+/* 频道金刚区 */
+.zou-channel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; padding: 0.875rem; }
+.zou-channel__item { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--zou-text); transition: transform 0.15s ease; }
+.zou-channel__item:active { transform: scale(0.92); }
+.zou-channel__icon {
+  width: 2.75rem; height: 2.75rem; border-radius: 0.875rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; color: #fff;
+  background: linear-gradient(135deg, var(--zou-card2), var(--zou-card));
+  border: 0.0625rem solid var(--zou-line);
+}
+.zou-channel__item:nth-child(1) .zou-channel__icon { color: #6ea0ff; }
+.zou-channel__item:nth-child(2) .zou-channel__icon { color: #c88bff; }
+.zou-channel__item:nth-child(3) .zou-channel__icon { color: #4fd8b0; }
+.zou-channel__item:nth-child(4) .zou-channel__icon { color: #ffb054; }
+.zou-channel__item:nth-child(5) .zou-channel__icon { color: #63c8f5; }
+
+/* 瀑布卡片列表（两列） */
+.zou-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; padding: 0 0.875rem; }
+.zou-card {
+  background: var(--zou-card); border-radius: var(--zou-radius); overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;    /* 动画3：卡片按压/悬停 transition */
+  animation: zou-fade-up 0.4s ease both;
+}
+.zou-card:active { transform: scale(0.97); }
+@media (hover: hover) { .zou-card:hover { transform: translateY(-0.25rem); box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.45); } }
+.zou-card__cover { position: relative; }
+.zou-card__cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.zou-card__score {
+  position: absolute; right: 0.375rem; top: 0.375rem;
+  padding: 0.0625rem 0.375rem; border-radius: 0.25rem;
+  background: rgba(5, 8, 15, 0.65); font-size: 0.6875rem; color: var(--zou-accent); font-weight: 700;
+}
+.zou-card__plays {
+  position: absolute; left: 0.375rem; bottom: 0.375rem;
+  display: flex; align-items: center; gap: 0.125rem;
+  font-size: 0.625rem; color: rgba(255, 255, 255, 0.85);
+}
+.zou-card__info { padding: 0.5rem 0.625rem 0.625rem; }
+.zou-card__title { font-size: 0.8125rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-card__desc { font-size: 0.6875rem; color: var(--zou-sub); margin-top: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@keyframes zou-fade-up { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
+
+/* ========== 6. 列表页：分类 tab + 分页 ========== */
+.zou-tabs { display: flex; gap: 0.25rem; padding: 0.625rem 0.875rem; position: sticky; top: var(--zou-header-h); z-index: 50; background: rgba(11, 17, 31, 0.95); overflow-x: auto; }
+.zou-tabs__item { flex-shrink: 0; padding: 0.375rem 0.875rem; border-radius: 1rem; font-size: 0.8125rem; color: var(--zou-sub); background: var(--zou-card); transition: all 0.25s ease; }
+.zou-tabs__item.zou-tabs__item--active { background: var(--zou-accent); color: #fff; font-weight: 600; }
+
+.zou-pagination { display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem 0; }
+.zou-pagination__btn { min-width: 2.125rem; height: 2.125rem; padding: 0 0.5rem; display: flex; align-items: center; justify-content: center; border-radius: 0.375rem; background: var(--zou-card); color: var(--zou-sub); font-size: 0.8125rem; transition: all 0.2s ease; }
+.zou-pagination__btn--disabled { opacity: 0.35; pointer-events: none; }
+.zou-pagination__num { font-size: 0.75rem; color: var(--zou-sub); }
+.zou-pagination__num b { color: var(--zou-accent); }
+
+/* ========== 7. 详情页 ========== */
+.zou-detail-hero { position: relative; }
+.zou-detail-hero__poster { width: 100%; height: 15rem; object-fit: cover; filter: brightness(0.55); }
+.zou-detail-hero__play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 127, 41, 0.9); color: #fff; font-size: 1.5rem;
+  box-shadow: 0 0 0 0.5rem rgba(255, 127, 41, 0.25);
+  animation: zou-breathe 1.8s ease-in-out infinite;
+}
+.zou-detail-hero__back {
+  position: absolute; left: 0.75rem; top: calc(var(--zou-header-h) - 2.25rem);
+  width: 2rem; height: 2rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 8, 15, 0.5); color: #fff; font-size: 1rem;
+}
+.zou-detail-info { padding: 0.875rem; margin-top: -2rem; position: relative; z-index: 2; }
+.zou-detail-info__title { font-size: 1.25rem; font-weight: 700; }
+.zou-detail-info__meta { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0.5rem 0; font-size: 0.75rem; color: var(--zou-sub); }
+.zou-detail-info__row { font-size: 0.8125rem; color: var(--zou-sub); line-height: 1.6; margin-top: 0.25rem; }
+.zou-detail-info__row b { color: var(--zou-text); font-weight: 500; }
+
+.zou-panel { margin: 0.875rem; background: var(--zou-card); border-radius: var(--zou-radius); padding: 0.875rem; }
+.zou-panel__title { font-size: 0.9375rem; font-weight: 700; margin-bottom: 0.625rem; display: flex; align-items: center; justify-content: space-between; }
+.zou-panel__title .zou-icon { color: var(--zou-accent); margin-right: 0.375rem; }
+
+/* AI 简介面板 */
+.zou-ai-box__text { font-size: 0.8125rem; line-height: 1.7; color: #d6dceb; }
+.zou-ai-box__text.zou-ai-box__text--loading { animation: zou-blink 1s ease-in-out infinite; }
+@keyframes zou-blink { 50% { opacity: 0.45; } }
+.zou-ai-box__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 0.625rem; font-size: 0.6875rem; color: var(--zou-sub); }
+.zou-ai-badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.125rem 0.5rem; border-radius: 0.75rem; background: rgba(79, 124, 240, 0.15); color: var(--zou-blue); font-size: 0.625rem; }
+
+/* AI 客服悬浮按钮 + 对话框 */
+.zou-fab {
+  position: fixed; right: 0.875rem; bottom: calc(var(--zou-tabbar-h) + 1rem); z-index: 120;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--zou-blue), #7c5cff);
+  color: #fff; font-size: 1.375rem;
+  box-shadow: 0 0.375rem 1.25rem rgba(79, 124, 240, 0.4);
+  transition: transform 0.2s ease;
+}
+.zou-fab:active { transform: scale(0.9); }
+.zou-chat-mask, .zou-modal-mask {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(5, 8, 15, 0.6);
+  display: none; align-items: flex-end; justify-content: center;
+}
+.zou-chat-mask.zou-show, .zou-modal-mask.zou-show { display: flex; animation: zou-fade-in 0.25s ease; }
+@keyframes zou-fade-in { from { opacity: 0; } }
+.zou-chat {
+  width: 100%; max-width: 480px; height: 70vh;
+  background: var(--zou-bg); border-radius: 1rem 1rem 0 0;
+  display: flex; flex-direction: column;
+  animation: zou-slide-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes zou-slide-up { from { transform: translateY(100%); } }
+.zou-chat__head { padding: 0.875rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.0625rem solid var(--zou-line); font-weight: 700; }
+.zou-chat__body { flex: 1; overflow-y: auto; padding: 0.875rem; display: flex; flex-direction: column; gap: 0.625rem; }
+.zou-chat__msg { max-width: 80%; padding: 0.5rem 0.75rem; border-radius: 0.75rem; font-size: 0.8125rem; line-height: 1.6; animation: zou-fade-up 0.25s ease; }
+.zou-chat__msg--ai { align-self: flex-start; background: var(--zou-card2); border-top-left-radius: 0.125rem; }
+.zou-chat__msg--me { align-self: flex-end; background: var(--zou-accent); color: #fff; border-top-right-radius: 0.125rem; }
+.zou-chat__foot { padding: 0.625rem 0.875rem; border-top: 0.0625rem solid var(--zou-line); display: flex; gap: 0.5rem; }
+.zou-chat__input { flex: 1; height: 2.25rem; padding: 0 0.75rem; background: var(--zou-card2); border-radius: 1.125rem; font-size: 0.8125rem; }
+.zou-chat__send { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--zou-accent); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+/* 评论 */
+.zou-comment { display: flex; gap: 0.625rem; padding: 0.625rem 0; border-bottom: 0.0625rem solid var(--zou-line); }
+.zou-comment:last-child { border-bottom: none; }
+.zou-comment__avatar { width: 2.125rem; height: 2.125rem; border-radius: 50%; flex-shrink: 0; }
+.zou-comment__name { font-size: 0.75rem; color: var(--zou-sub); }
+.zou-comment__content { font-size: 0.8125rem; line-height: 1.6; margin-top: 0.25rem; }
+.zou-comment__time { font-size: 0.625rem; color: var(--zou-sub); margin-top: 0.25rem; }
+
+/* 相关推荐横滑 */
+.zou-scroll-x { display: flex; gap: 0.625rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.zou-scroll-x .zou-card { flex: 0 0 6.5rem; }
+
+/* ========== 8. 搜索页 ========== */
+.zou-searchbar { display: flex; align-items: center; gap: 0.625rem; padding: 0.625rem 0.875rem; position: sticky; top: 0; background: var(--zou-bg); z-index: 90; }
+.zou-searchbar__input { flex: 1; height: 2.375rem; padding: 0 0.875rem; background: var(--zou-card2); border-radius: 1.25rem; font-size: 0.875rem; }
+.zou-searchbar__input::placeholder { color: var(--zou-sub); }
+.zou-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.zou-chip { padding: 0.375rem 0.875rem; background: var(--zou-card); border-radius: 1rem; font-size: 0.75rem; color: var(--zou-sub); transition: all 0.2s ease; }
+.zou-chip:active { background: var(--zou-accent); color: #fff; }
+.zou-chip-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.625rem; font-size: 0.875rem; font-weight: 700; }
+.zou-chip-head .zou-icon { color: var(--zou-sub); font-size: 0.875rem; padding: 0.25rem; }
+
+/* ========== 9. 排行榜 ========== */
+.zou-rank-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.875rem; transition: background 0.2s ease; }
+.zou-rank-item:active { background: var(--zou-card2); }
+.zou-rank-item__no { width: 1.5rem; text-align: center; font-size: 1rem; font-weight: 800; font-style: italic; color: var(--zou-sub); }
+.zou-rank-item:nth-child(1) .zou-rank-item__no { color: #ff4747; }
+.zou-rank-item:nth-child(2) .zou-rank-item__no { color: #ff8b2c; }
+.zou-rank-item:nth-child(3) .zou-rank-item__no { color: #ffc12c; }
+.zou-rank-item__cover { width: 3.25rem; height: 4.375rem; border-radius: 0.375rem; object-fit: cover; }
+.zou-rank-item__info { flex: 1; min-width: 0; }
+.zou-rank-item__title { font-size: 0.875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-rank-item__meta { font-size: 0.6875rem; color: var(--zou-sub); margin-top: 0.375rem; display: flex; gap: 0.5rem; align-items: center; }
+.zou-rank-item__plays { display: flex; align-items: center; gap: 0.25rem; color: var(--zou-accent); font-size: 0.75rem; font-weight: 600; }
+
+/* ========== 10. 登录 / 注册 ========== */
+.zou-auth { min-height: 100vh; padding: 3rem 1.75rem 0; position: relative; overflow: hidden; }
+.zou-auth__title { font-size: 1.5rem; font-weight: 800; margin: 2rem 0 0.375rem; }
+.zou-auth__sub { color: var(--zou-sub); font-size: 0.8125rem; margin-bottom: 2rem; }
+.zou-form-item { margin-bottom: 1.125rem; }
+.zou-form-item__label { font-size: 0.8125rem; color: var(--zou-sub); margin-bottom: 0.5rem; display: block; }
+.zou-input-wrap {
+  display: flex; align-items: center; gap: 0.5rem;
+  height: 3rem; padding: 0 0.875rem;
+  background: var(--zou-card); border-radius: var(--zou-radius);
+  border: 0.0625rem solid transparent;
+  transition: border-color 0.25s ease;
+}
+.zou-input-wrap:focus-within { border-color: var(--zou-accent); }
+.zou-input-wrap .zou-icon { color: var(--zou-sub); font-size: 1rem; }
+.zou-input { flex: 1; height: 100%; font-size: 0.9375rem; background: none; }
+.zou-input::placeholder { color: #5a6377; }
+.zou-input-eye { color: var(--zou-sub); padding: 0.25rem; }
+.zou-form-err { font-size: 0.6875rem; color: #ff6161; margin-top: 0.375rem; min-height: 1rem; }
+.zou-canvas-captcha { border-radius: 0.375rem; cursor: pointer; }
+.zou-form-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--zou-sub); margin: 0.75rem 0 1.25rem; }
+.zou-form-row a { color: var(--zou-accent); }
+.zou-auth__switch { text-align: center; margin-top: 1.5rem; font-size: 0.8125rem; color: var(--zou-sub); }
+.zou-auth__switch a { color: var(--zou-accent); font-weight: 600; }
+
+/* ========== 11. 个人中心 ========== */
+.zou-profile-head {
+  position: relative; padding: calc(var(--zou-header-h) + 1.25rem) 1.25rem 1.5rem;
+  background: linear-gradient(180deg, rgba(79, 124, 240, 0.12), transparent);
+  display: flex; align-items: center; gap: 1rem;
+}
+.zou-profile-head__avatar { width: 4rem; height: 4rem; border-radius: 50%; border: 0.125rem solid rgba(255, 255, 255, 0.15); }
+.zou-profile-head__name { font-size: 1.125rem; font-weight: 700; }
+.zou-profile-head__uid { font-size: 0.6875rem; color: var(--zou-sub); margin-top: 0.375rem; }
+.zou-stat-row { display: flex; margin: 0 0.875rem; background: var(--zou-card); border-radius: var(--zou-radius); padding: 0.875rem 0; }
+.zou-stat-item { flex: 1; text-align: center; }
+.zou-stat-item__num { font-size: 1.125rem; font-weight: 800; color: var(--zou-accent); }
+.zou-stat-item__label { font-size: 0.6875rem; color: var(--zou-sub); margin-top: 0.25rem; }
+.zou-cell { display: flex; align-items: center; gap: 0.75rem; padding: 0.9375rem 1.25rem; background: var(--zou-card); border-bottom: 0.0625rem solid var(--zou-line); transition: background 0.2s ease; }
+.zou-cell:active { background: var(--zou-card2); }
+.zou-cell .zou-icon { font-size: 1.125rem; color: var(--zou-accent); }
+.zou-cell__title { flex: 1; font-size: 0.875rem; }
+.zou-cell__arrow { color: var(--zou-sub); font-size: 0.875rem; }
+.zou-cell-group { margin: 0.875rem; border-radius: var(--zou-radius); overflow: hidden; }
+.zou-cell-group .zou-cell:last-child { border-bottom: none; }
+
+/* ========== 12. 后台管理 ========== */
+.zou-admin-wrap { max-width: 720px; margin: 0 auto; }
+.zou-admin-head { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem; position: sticky; top: 0; background: rgba(11, 17, 31, 0.95); z-index: 90; }
+.zou-stat-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.625rem; padding: 0 0.875rem; }
+@media (min-width: 640px) { .zou-stat-cards { grid-template-columns: repeat(4, 1fr); } }
+.zou-stat-card { background: var(--zou-card); border-radius: var(--zou-radius); padding: 0.875rem; border: 0.0625rem solid var(--zou-line); }
+.zou-stat-card__num { font-size: 1.375rem; font-weight: 800; color: var(--zou-accent); }
+.zou-stat-card__label { font-size: 0.6875rem; color: var(--zou-sub); margin-top: 0.25rem; display: flex; align-items: center; gap: 0.25rem; }
+.zou-chart-box { background: var(--zou-card); border-radius: var(--zou-radius); margin: 0.875rem; padding: 0.875rem; border: 0.0625rem solid var(--zou-line); }
+.zou-chart { width: 100%; height: 14rem; }
+
+.zou-table-wrap { margin: 0 0.875rem; background: var(--zou-card); border-radius: var(--zou-radius); overflow: hidden; border: 0.0625rem solid var(--zou-line); }
+.zou-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+.zou-table th { background: var(--zou-card2); color: var(--zou-sub); font-weight: 600; text-align: left; padding: 0.625rem 0.5rem; white-space: nowrap; }
+.zou-table td { padding: 0.5rem; border-top: 0.0625rem solid var(--zou-line); vertical-align: middle; }
+.zou-table img { width: 2.5rem; height: 3.25rem; border-radius: 0.25rem; object-fit: cover; }
+.zou-table__actions { display: flex; gap: 0.375rem; }
+.zou-mini-btn { padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.6875rem; display: inline-flex; align-items: center; gap: 0.125rem; transition: opacity 0.2s ease; }
+.zou-mini-btn:active { opacity: 0.7; }
+.zou-mini-btn--edit { background: rgba(79, 124, 240, 0.16); color: var(--zou-blue); }
+.zou-mini-btn--del { background: rgba(255, 97, 97, 0.16); color: #ff6161; }
+
+.zou-toolbar { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.875rem 0.75rem; }
+.zou-toolbar .zou-searchbar__input { height: 2.125rem; }
+.zou-modal {
+  width: 92%; max-width: 26rem; max-height: 82vh; overflow-y: auto;
+  background: var(--zou-card); border-radius: 0.875rem; padding: 1.125rem;
+  align-self: center;
+  animation: zou-slide-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.zou-modal__title { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; }
+.zou-modal__foot { display: flex; gap: 0.625rem; margin-top: 1.25rem; }
+.zou-modal__foot .zou-btn { flex: 1; height: 2.375rem; }
+
+.zou-admin-tabs { display: flex; padding: 0 0.875rem 0.625rem; gap: 0.375rem; }
+.zou-admin-tabs .zou-tabs__item { display: flex; align-items: center; gap: 0.25rem; }
+
+/* 返回顶部 */
+.zou-backtop {
+  position: fixed; right: 0.875rem; bottom: calc(var(--zou-tabbar-h) + 4.5rem); z-index: 110;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 28, 46, 0.9); border: 0.0625rem solid var(--zou-line);
+  color: var(--zou-sub); font-size: 1rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.zou-backtop.zou-show { opacity: 1; pointer-events: auto; }
+.zou-backtop:active { transform: scale(0.9); }
+
+/* ========== 13. 页脚 ========== */
+.zou-footer { text-align: center; color: #566078; font-size: 0.6875rem; line-height: 1.8; padding: 1.5rem 0 0.5rem; }
+
+/* ==========================================================
+   14. 2026 版腾讯视频 App 界面重构（邹欣茹 24002120217 2026-12-02）
+   浅色主题（vip/goods/profile 三页米白底）+ 首页/短剧/会员/好物新组件
+   ========================================================== */
+
+/* ---------- 14.1 浅色主题与浅色 tabbar ---------- */
+body.zou-light { background: #f7f8fa; color: #1f1f1f; }
+body.zou-light .zou-footer { color: #b8b8b8; }
+body.zou-light .zou-toast { background: rgba(255, 255, 255, 0.98); border-color: #e8e8e8; color: #333; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12); }
+.zou-tabbar--light { background: rgba(255, 255, 255, 0.98); border-top: 0.0625rem solid #ececec; }
+.zou-tabbar--light .zou-tabbar__item { color: #9a9a9a; }
+.zou-tabbar--light .zou-tabbar__item.zou-tabbar__item--active { color: var(--zou-accent); }
+
+/* VIPO 徽标（图3/图5 昵称右侧） */
+.zou-vip-badge {
+  display: inline-flex; align-items: center; padding: 0.0625rem 0.4375rem;
+  border-radius: 0.5rem 0.5rem 0.5rem 0.125rem;
+  background: #26262b; color: #f2d489;
+  font-size: 0.625rem; font-weight: 800; letter-spacing: 0.03em;
+}
+
+/* ---------- 14.2 首页：汉堡 + 胶囊搜索 + 圆徽标页头（图1 顶部） ---------- */
+.zou-header--home { gap: 0.625rem; }
+.zou-home-menu { font-size: 1.375rem; color: #fff; transition: transform 0.2s ease; }
+.zou-home-menu:active { transform: scale(0.88); }
+.zou-home-search {
+  flex: 1; height: 2.125rem; display: flex; align-items: center; gap: 0.4375rem;
+  padding: 0 0.75rem; background: rgba(255, 255, 255, 0.14); border-radius: 1.0625rem;
+  color: #d3d9e6; font-size: 0.8125rem;
+  transition: background 0.2s ease;
+}
+.zou-home-search:active { background: rgba(255, 255, 255, 0.24); }
+.zou-home-search .zou-icon { font-size: 0.875rem; }
+.zou-home-search__kw { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-home-search__sep { width: 0.0625rem; height: 0.875rem; background: rgba(255, 255, 255, 0.28); flex-shrink: 0; }
+.zou-home-badge {
+  flex-shrink: 0; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.875rem; color: #ffd08a;
+}
+
+/* ---------- 14.3 首页二级导航 tab 行（短视频/首页/见非凡/电视剧/动漫） ---------- */
+.zou-subnav { display: flex; align-items: center; gap: 1.125rem; padding: 0.625rem 0.875rem 0.375rem; overflow-x: auto; }
+.zou-subnav__item { flex-shrink: 0; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.62); transition: all 0.25s ease; }
+.zou-subnav__item--active { font-size: 1.125rem; font-weight: 800; color: #fff; }
+.zou-subnav__arrow { flex-shrink: 0; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.65); transform: rotate(90deg); }
+
+/* ---------- 14.4 首页轮播大圆角卡片（图1 轮播） ---------- */
+.zou-carousel--card { border-radius: 1rem; }
+.zou-carousel--card .zou-carousel__item img { height: 13rem; }
+.zou-carousel__badge {
+  position: absolute; top: 0.625rem; right: 0.625rem; z-index: 2;
+  padding: 0.25rem 0.375rem; border-radius: 0.625rem; text-align: center;
+  background: linear-gradient(135deg, #ff9a2e, #ff5218);
+  color: #fff; font-size: 0.6875rem; font-weight: 800; line-height: 1.35;
+  box-shadow: 0 0.125rem 0.5rem rgba(255, 82, 24, 0.4);
+}
+.zou-carousel--card .zou-carousel__caption {
+  display: block; padding: 2.25rem 0.875rem 2rem;
+  background: linear-gradient(transparent, rgba(5, 8, 15, 0.88));
+}
+.zou-carousel__title--big { font-size: 1.0625rem; font-weight: 800; }
+.zou-carousel__dots--left { left: 0.875rem; right: auto; bottom: 0.6875rem; }
+.zou-carousel--card .zou-carousel__dot--active { background: #fff; }
+
+/* ---------- 14.5 首页 VIP 续费提示条（图1 白卡） ---------- */
+.zou-vip-tip {
+  margin: 0.75rem 0.875rem; padding: 0.625rem 0.75rem;
+  background: #fff; border-radius: 0.75rem;
+  display: flex; align-items: center; gap: 0.625rem;
+  box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.1);
+}
+.zou-vip-tip__avatar { width: 2.25rem; height: 2.25rem; border-radius: 50%; flex-shrink: 0; }
+.zou-vip-tip__t1 { font-size: 0.875rem; font-weight: 700; color: #232323; }
+.zou-vip-tip__t2 { font-size: 0.6875rem; color: #9c9c9c; margin-top: 0.125rem; max-width: 11.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-vip-tip__btn {
+  margin-left: auto; flex-shrink: 0; padding: 0.4375rem 0.9375rem;
+  border-radius: 1.125rem; background: linear-gradient(135deg, #ffe27a, #ffcb35);
+  color: #5a3b00; font-size: 0.75rem; font-weight: 800;
+  transition: transform 0.15s ease;
+}
+.zou-vip-tip__btn:active { transform: scale(0.94); }
+
+/* ---------- 14.6 首页两列卡片角标三件套（图1 卡片） ---------- */
+.zou-card__corner {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  padding: 0.125rem 0.5rem; border-radius: 0.5rem 0 0.5rem 0;
+  background: linear-gradient(135deg, #ff8a1e, #ff4d1f);
+  color: #fff; font-size: 0.625rem; font-weight: 700;
+}
+.zou-card__corner--new { background: linear-gradient(135deg, #ffa03c, #ff6a00); }
+.zou-card__corner--free { background: linear-gradient(135deg, #ff5f4d, #e6272e); }
+.zou-card__eps {
+  position: absolute; right: 0; bottom: 0; z-index: 2;
+  padding: 0.125rem 0.4375rem; border-radius: 0.375rem 0 0.375rem 0;
+  background: rgba(0, 0, 0, 0.55); color: rgba(255, 255, 255, 0.92); font-size: 0.625rem;
+}
+.zou-card__hot {
+  position: absolute; left: 0.375rem; bottom: 0.375rem; z-index: 2;
+  display: flex; align-items: center; gap: 0.125rem;
+  color: #fff; font-size: 0.625rem; font-weight: 600;
+  text-shadow: 0 0.0625rem 0.3125rem rgba(0, 0, 0, 0.7);
+}
+.zou-card__hot .zou-icon { font-size: 0.625rem; color: #ffb054; }
+
+/* ---------- 14.7 短剧页（rank.html 图2） ---------- */
+.zou-drama-head__brand { display: flex; align-items: center; gap: 0.3125rem; font-size: 1.0625rem; font-weight: 800; color: #fff; }
+.zou-drama-head__brand .zou-icon { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.75); }
+.zou-drama-tabs { display: flex; align-items: center; justify-content: center; flex: 1; gap: 1.375rem; }
+.zou-drama-tabs__item { font-size: 0.9375rem; color: rgba(255, 255, 255, 0.62); transition: all 0.25s ease; }
+.zou-drama-tabs__item--active { font-size: 1.0625rem; font-weight: 800; color: #fff; }
+.zou-drama-head__search { font-size: 1.25rem; color: #fff; }
+
+/* 换一换按钮：自绘循环箭头（iconfont 无刷新图标，纯 CSS 实现） */
+.zou-refresh-btn { display: flex; align-items: center; gap: 0.3125rem; font-size: 0.75rem; color: var(--zou-sub); }
+.zou-refresh-ico {
+  width: 0.75rem; height: 0.75rem; border-radius: 50%;
+  border: 0.09375rem solid var(--zou-sub); border-bottom-color: transparent;
+  position: relative;
+}
+.zou-refresh-ico::after {
+  content: ''; position: absolute; right: -0.14rem; top: -0.14rem;
+  border: 0.1875rem solid transparent; border-top-color: var(--zou-sub);
+  transform: rotate(38deg);
+}
+.zou-refresh-btn:active .zou-refresh-ico { animation: zou-spin 0.6s linear infinite; }
+
+/* 三列海报网格 */
+.zou-drama-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.625rem 0.5rem; padding: 0 0.875rem; }
+.zou-drama-card { animation: zou-fade-up 0.4s ease both; }
+.zou-drama-card__poster { position: relative; border-radius: 0.5rem; overflow: hidden; aspect-ratio: 2 / 3; background: var(--zou-card2); }
+.zou-drama-card__poster img { width: 100%; height: 100%; object-fit: cover; }
+.zou-drama-card__tag {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  padding: 0.0625rem 0.375rem; border-radius: 0.375rem 0 0.375rem 0;
+  background: linear-gradient(135deg, #ff8a1e, #ff4d1f);
+  color: #fff; font-size: 0.5625rem; font-weight: 700;
+}
+.zou-drama-card__meta {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 1rem 0.375rem 0.3125rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.5625rem; color: #fff;
+}
+.zou-drama-card__meta .zou-icon { font-size: 0.5625rem; color: #ffb054; margin-right: 0.125rem; }
+.zou-drama-card__title { font-size: 0.75rem; margin-top: 0.375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-drama-card__pills { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.3125rem; }
+.zou-drama-card__pill {
+  max-width: 100%; padding: 0.0625rem 0.4375rem; border-radius: 0.75rem;
+  background: var(--zou-card); color: var(--zou-sub); font-size: 0.5625rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 排行榜双卡（米白/浅粉，置于暗底之上） */
+.zou-rank-board-row { display: flex; gap: 0.625rem; padding: 0 0.875rem; }
+.zou-rank-board { flex: 1; min-width: 0; border-radius: 0.75rem; padding: 0.75rem 0.6875rem; }
+.zou-rank-board--hot { background: linear-gradient(165deg, #fdf4ea, #fae3cf); }
+.zou-rank-board--search { background: linear-gradient(165deg, #fdeff0, #f9dee4); }
+.zou-rank-board__head { display: flex; align-items: center; justify-content: space-between; }
+.zou-rank-board__head b { font-size: 0.9375rem; font-weight: 800; color: #8a4512; }
+.zou-rank-board--search .zou-rank-board__head b { color: #b03a45; }
+.zou-rank-board__head .zou-icon { font-size: 0.75rem; color: rgba(0, 0, 0, 0.45); }
+.zou-rank-board__item { display: flex; align-items: center; gap: 0.4375rem; margin-top: 0.5625rem; }
+.zou-rank-board__no {
+  width: 1rem; height: 1rem; border-radius: 0.28rem; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.625rem; font-weight: 800;
+}
+.zou-rank-board__no--1 { background: linear-gradient(135deg, #ff4747, #e6272e); }
+.zou-rank-board__no--2 { background: linear-gradient(135deg, #ff8b2c, #ff6a00); }
+.zou-rank-board__no--3 { background: linear-gradient(135deg, #ffc12c, #ffa000); }
+.zou-rank-board__cover { width: 2.125rem; height: 2.875rem; border-radius: 0.25rem; object-fit: cover; flex-shrink: 0; }
+.zou-rank-board__info { flex: 1; min-width: 0; }
+.zou-rank-board__title { font-size: 0.6875rem; font-weight: 600; color: #4a3220; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-rank-board--search .zou-rank-board__title { color: #5c2a30; }
+.zou-rank-board__tag { font-size: 0.5625rem; color: #b39477; margin-top: 0.125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-rank-board--search .zou-rank-board__tag { color: #c08890; }
+
+/* ---------- 14.8 VIP 会员专区（vip.html 图3，浅色） ---------- */
+.zou-vip-top { display: flex; align-items: flex-start; padding: 1rem 0.875rem 0.75rem; }
+.zou-vip-top__name { display: flex; align-items: center; gap: 0.375rem; font-size: 1.25rem; font-weight: 800; }
+.zou-vip-top__days { font-size: 0.75rem; color: #9a9a9a; margin-top: 0.4375rem; }
+.zou-vip-top__nums { margin-left: auto; display: flex; gap: 1.375rem; text-align: center; }
+.zou-vip-top__num { font-size: 1.375rem; font-weight: 800; }
+.zou-vip-top__label { font-size: 0.6875rem; color: #9a9a9a; margin-top: 0.1875rem; }
+
+.zou-vip-card {
+  margin: 0.375rem 0.875rem 0; border-radius: 1rem; overflow: hidden;
+  background: linear-gradient(180deg, #fdf7d9 0%, #f8ecba 100%);
+  box-shadow: 0 0.375rem 1.25rem rgba(238, 200, 92, 0.22);
+}
+.zou-vip-card__tabs { display: flex; background: rgba(240, 205, 110, 0.35); }
+.zou-vip-card__tab {
+  flex: 1; padding: 0.625rem 0 0.5rem; text-align: center;
+  font-size: 0.8125rem; font-weight: 800; color: #7a5a18;
+  border-radius: 0.75rem 0.75rem 0 0;
+  transition: all 0.25s ease;
+}
+.zou-vip-card__tab small { display: block; font-size: 0.625rem; font-weight: 500; color: #a58a4d; margin-top: 0.1875rem; }
+.zou-vip-card__tab--active { background: #fffdf1; color: #2b2010; box-shadow: 0 0.25rem 0.625rem rgba(200, 160, 60, 0.18); }
+.zou-vip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 0; padding: 1.125rem 0.5rem 1.375rem; }
+.zou-vip-grid__item { text-align: center; transition: transform 0.15s ease; }
+.zou-vip-grid__item:active { transform: scale(0.92); }
+.zou-vip-grid__icon { font-size: 1.625rem; color: #2c2c2c; }
+.zou-vip-grid__txt { font-size: 0.6875rem; color: #5c4a1e; margin-top: 0.4375rem; }
+.zou-vip-cta {
+  margin: 0 0.75rem 0.875rem; height: 2.5rem; border-radius: 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(90deg, #f9dd84, #f2b548);
+  color: #5a3b00; font-size: 0.9375rem; font-weight: 800;
+  box-shadow: 0 0.25rem 0.75rem rgba(238, 180, 70, 0.4);
+  transition: transform 0.15s ease;
+}
+.zou-vip-cta:active { transform: scale(0.97); }
+
+.zou-vip-subtabs { display: flex; align-items: center; gap: 1.125rem; padding: 0.9375rem 0.875rem 0.4375rem; overflow-x: auto; }
+.zou-vip-subtab { flex-shrink: 0; font-size: 0.875rem; color: #666; padding-bottom: 0.3125rem; border-bottom: 0.125rem solid transparent; transition: all 0.25s ease; }
+.zou-vip-subtab--active { color: #111; font-weight: 800; border-bottom-color: #111; }
+.zou-vip-subtab--assist { background: #e8f0fb; color: #3a6bc0; border-radius: 1rem; padding: 0.25rem 0.75rem; font-size: 0.75rem; }
+.zou-vip-panel { margin: 0.625rem 0.875rem 0; background: #fff; border-radius: 0.75rem; padding: 0.875rem; font-size: 0.8125rem; color: #555; line-height: 1.8; animation: zou-fade-up 0.3s ease; }
+.zou-vip-panel b { color: #111; }
+
+.zou-vip-today { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0.875rem 0.375rem; }
+.zou-vip-today__title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; }
+.zou-cal-icon { width: 1.25rem; height: 1.25rem; border: 0.125rem solid #333; border-radius: 0.3125rem; position: relative; }
+.zou-cal-icon::before { content: ''; position: absolute; left: 0.25rem; right: 0.25rem; top: 0.3125rem; height: 0.125rem; background: #333; }
+.zou-cal-icon::after { content: ''; position: absolute; top: -0.3125rem; left: 0.25rem; width: 0.125rem; height: 0.3125rem; background: #333; box-shadow: 0.5rem 0 0 #333; }
+
+.zou-vip-cards { display: flex; gap: 0.625rem; overflow-x: auto; padding: 0.5rem 0.875rem 0.25rem; }
+.zou-date-card {
+  flex: 0 0 13.5rem; height: 9.5rem; border-radius: 0.875rem; overflow: hidden;
+  position: relative; padding: 0.875rem;
+  background: radial-gradient(120% 140% at 20% 0%, #2c3140 0%, #12151c 55%);
+  color: #fff;
+}
+.zou-date-card::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(25deg, rgba(214, 178, 94, 0.32), transparent 65%); }
+.zou-date-card__t1 { font-size: 1rem; font-weight: 800; line-height: 1.55; position: relative; z-index: 1; }
+.zou-date-card__t2 { font-size: 0.6875rem; color: rgba(255, 255, 255, 0.72); margin-top: 0.375rem; position: relative; z-index: 1; }
+.zou-date-card__day { position: absolute; right: 0.875rem; top: 0.75rem; z-index: 1; text-align: center; }
+.zou-date-card__day b { display: block; font-size: 1.5rem; font-weight: 800; }
+.zou-date-card__day span { font-size: 0.625rem; color: rgba(255, 255, 255, 0.7); }
+.zou-film-card { flex: 0 0 10.5rem; height: 9.5rem; border-radius: 0.875rem; overflow: hidden; position: relative; }
+.zou-film-card img { width: 100%; height: 100%; object-fit: cover; }
+.zou-film-card__t {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 1.25rem 0.625rem 0.5rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: #fff; font-size: 0.75rem; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------- 14.9 好物页（goods.html 图4，浅色） ---------- */
+.zou-goods-head {
+  position: sticky; top: 0; z-index: 90;
+  display: flex; align-items: center; gap: 1.125rem;
+  padding: 0.75rem 0.875rem; background: rgba(247, 248, 250, 0.96);
+  backdrop-filter: blur(0.4rem);
+}
+.zou-goods-head__t1 { font-size: 1.0625rem; font-weight: 800; }
+.zou-goods-head__t2 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.3125rem; font-weight: 800; letter-spacing: 0.01em; }
+.zou-goods-head__t2 i { font-style: normal; color: var(--zou-accent); }
+.zou-goods-head__ops { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+.zou-goods-head__ops .zou-icon { font-size: 1.3125rem; color: #222; }
+
+.zou-goods-chips { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.5rem 0.875rem 0.25rem; }
+.zou-goods-chip {
+  flex: 0 0 3.875rem; height: 3.25rem; border-radius: 0.625rem;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 0 0.3125rem; font-size: 0.8125rem; font-weight: 700; color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.zou-goods-chip--dark { background: #1c1c1e; }
+.zou-goods-chip--red { background: linear-gradient(135deg, #a2301e, #7c1a10); }
+.zou-goods-chip--orange { background: linear-gradient(135deg, #ff7a2e, #f04a1d); }
+.zou-goods-chip--blue { background: linear-gradient(135deg, #2f6fe0, #1d4fb8); }
+.zou-goods-chip--gold { background: linear-gradient(135deg, #d8a13c, #b57718); }
+.zou-goods-chip--plain { background: #ececf0; color: #555; }
+.zou-goods-chip--active { transform: scale(1.06); box-shadow: 0 0.3125rem 1rem rgba(0, 0, 0, 0.2); }
+.zou-goods-tabs { display: flex; gap: 1.25rem; padding: 0.5625rem 0.875rem; overflow-x: auto; }
+.zou-goods-tab { flex-shrink: 0; font-size: 0.8125rem; color: #666; padding-bottom: 0.25rem; border-bottom: 0.125rem solid transparent; transition: all 0.25s ease; }
+.zou-goods-tab--active { color: #111; font-weight: 800; border-bottom-color: #111; }
+
+.zou-goods-promo {
+  margin: 0.5rem 0.875rem 0; border-radius: 0.875rem; overflow: hidden;
+  background: linear-gradient(150deg, #5aa7f5 0%, #2f7fe0 60%, #2368c4 100%);
+  padding: 1rem 0.875rem 0.875rem;
+  position: relative;
+}
+.zou-goods-promo__t1 { font-size: 1.3125rem; font-weight: 800; color: #fff; position: relative; z-index: 1; }
+.zou-goods-promo__t2 { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.92); margin-top: 0.375rem; position: relative; z-index: 1; }
+.zou-goods-promo__price { font-size: 1.125rem; font-weight: 800; color: #ffe27a; margin-top: 0.4375rem; position: relative; z-index: 1; }
+.zou-goods-promo__more {
+  display: inline-flex; align-items: center; gap: 0.1875rem; margin-top: 0.5625rem;
+  padding: 0.3125rem 0.75rem; border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.24); color: #fff; font-size: 0.6875rem;
+  position: relative; z-index: 1;
+}
+.zou-goods-promo__img {
+  position: absolute; right: -0.75rem; top: 50%; transform: translateY(-50%);
+  width: 8.75rem; height: 8.75rem; object-fit: cover; border-radius: 50%;
+  opacity: 0.9; box-shadow: 0 0.375rem 1.5rem rgba(10, 50, 110, 0.35);
+}
+.zou-goods-promo__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.75rem; position: relative; z-index: 1; }
+.zou-goods-promo__item { background: #fff; border-radius: 0.5rem; overflow: hidden; padding-bottom: 0.4375rem; }
+.zou-goods-promo__item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.zou-goods-promo__name { font-size: 0.6875rem; color: #333; padding: 0.3125rem 0.4375rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-goods-promo__price { font-size: 0.8125rem; font-weight: 800; color: var(--zou-accent); padding: 0.125rem 0.4375rem 0; }
+
+.zou-goods-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; padding: 0 0.875rem; margin-top: 0.625rem; }
+.zou-goods-cell {
+  background: #fff; border-radius: 0.625rem; padding: 0.6875rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  animation: zou-fade-up 0.35s ease both;
+}
+.zou-goods-cell__name { font-size: 0.875rem; font-weight: 700; color: #222; }
+.zou-goods-cell__desc { font-size: 0.625rem; color: #9a9a9a; margin-top: 0.3125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-goods-cell__img { width: 3.125rem; height: 3.125rem; border-radius: 0.375rem; object-fit: cover; flex-shrink: 0; }
+.zou-goods-sort { display: flex; gap: 1.375rem; padding: 1rem 0.875rem 0.375rem; }
+.zou-goods-sort__item { font-size: 0.8125rem; color: #666; padding-bottom: 0.25rem; transition: all 0.2s ease; }
+.zou-goods-sort__item--active { color: #111; font-weight: 800; }
+
+/* ---------- 14.10 个人中心（profile.html 图5，浅色） ---------- */
+.zou-profile-icons { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 0.875rem 0.375rem; }
+.zou-profile-icons .zou-icon { font-size: 1.375rem; color: #222; }
+.zou-pcard { margin: 0.75rem 0.875rem; background: #fff; border-radius: 0.875rem; padding: 0.875rem; }
+.zou-pcard__user { display: flex; align-items: center; gap: 0.75rem; }
+.zou-pcard__avatar { width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 0.0625rem solid #f0f0f0; }
+.zou-pcard__name { display: flex; align-items: center; gap: 0.375rem; font-size: 1.125rem; font-weight: 800; }
+.zou-pcard__point { font-size: 0.75rem; color: #9a9a9a; margin-top: 0.4375rem; }
+.zou-pcard__viprow { display: flex; margin-top: 1rem; }
+.zou-pcard__vip { flex: 1; }
+.zou-pcard__vip b { display: block; font-size: 0.875rem; font-weight: 800; color: #222; }
+.zou-pcard__vip span { font-size: 0.6875rem; color: #9a9a9a; margin-top: 0.25rem; display: block; }
+.zou-pcard__freevip {
+  display: flex; align-items: center; gap: 0.4375rem;
+  border-top: 0.0625rem solid #f2f2f2; margin-top: 0.875rem; padding-top: 0.8125rem;
+  font-size: 0.8125rem; font-weight: 600;
+}
+.zou-pcard__freevip .zou-icon { font-size: 1rem; color: var(--zou-accent); }
+
+.zou-quick { margin: 0.75rem 0.875rem; background: #fff; border-radius: 0.875rem; padding: 1rem 0; display: flex; }
+.zou-quick__item { flex: 1; text-align: center; transition: transform 0.15s ease; }
+.zou-quick__item:active { transform: scale(0.92); }
+.zou-quick__item .zou-icon { font-size: 1.4375rem; color: #222; }
+.zou-quick__item p { font-size: 0.6875rem; color: #555; margin-top: 0.4375rem; }
+
+.zou-hist-card { margin: 0.75rem 0.875rem; background: #fff; border-radius: 0.875rem; padding: 0.875rem; }
+.zou-hist-card__head { display: flex; align-items: center; justify-content: space-between; }
+.zou-hist-card__head b { display: flex; align-items: center; gap: 0.4375rem; font-size: 0.9375rem; }
+.zou-hist-card__head b .zou-icon { font-size: 1.125rem; }
+.zou-hist-card__head .zou-hist-clear { font-size: 1.0625rem; color: #b0b0b0; padding: 0.125rem; }
+.zou-hist-card__more { color: #c0c0c0; font-size: 0.875rem; }
+.zou-hist-scroll { display: flex; gap: 0.625rem; overflow-x: auto; margin-top: 0.75rem; }
+.zou-hist-item { flex: 0 0 7.75rem; }
+.zou-hist-item__pic { position: relative; border-radius: 0.5rem; overflow: hidden; height: 4.875rem; background: #eee; }
+.zou-hist-item__pic img { width: 100%; height: 100%; object-fit: cover; }
+.zou-hist-item__eps {
+  position: absolute; right: 0.3125rem; bottom: 0.3125rem;
+  padding: 0.0625rem 0.3125rem; border-radius: 0.25rem;
+  background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 0.5625rem;
+}
+.zou-hist-item__t { font-size: 0.75rem; margin-top: 0.4375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-hist-empty { text-align: center; color: #9a9a9a; font-size: 0.75rem; padding: 1.25rem 0 0.625rem; }
+
+.zou-menu-group { margin: 0.75rem 0.875rem; background: #fff; border-radius: 0.875rem; overflow: hidden; }
+.zou-menu-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.9375rem 0.875rem; border-bottom: 0.0625rem solid #f5f5f5;
+  transition: background 0.2s ease;
+}
+.zou-menu-item:last-child { border-bottom: none; }
+.zou-menu-item:active { background: #f7f8fa; }
+.zou-menu-item > .zou-icon { font-size: 1.25rem; color: #222; }
+.zou-menu-item__t { flex: 1; font-size: 0.875rem; color: #222; }
+.zou-menu-item__extra { font-size: 0.75rem; color: #9a9a9a; }
+.zou-menu-item__arrow { font-size: 0.875rem; color: #c0c0c0; }
+.zou-menu-item--danger .zou-menu-item__t { color: #e6272e; font-weight: 600; }
+
+/* ---------- 14.11 登录页（login.html，浅色白底） ---------- */
+body.zou-login-page { background: #fff; color: #1f1f1f; }
+.zou-login-close { position: fixed; top: 1rem; right: 1rem; z-index: 10; font-size: 1.5rem; color: #111; padding: 0.375rem; }
+.zou-login-logo { display: flex; justify-content: center; padding: 3.5rem 0 2.75rem; }
+.zou-login-logo svg { width: 6.25rem; height: 6.25rem; }
+.zou-login-title { text-align: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.375rem; }
+.zou-login-sub { text-align: center; font-size: 0.75rem; color: #9a9a9a; margin-bottom: 2rem; }
+.zou-login .zou-input-wrap { background: #f4f5f7; border-radius: 1.25rem; }
+.zou-login .zou-input-wrap .zou-icon { color: #b0b0b0; }
+.zou-login .zou-canvas-captcha { border-radius: 0.75rem; }
+.zou-login .zou-form-err { color: #e6272e; }
+.zou-login-btn {
+  width: 100%; height: 3rem; border-radius: 1.5rem; margin-top: 0.5rem;
+  background: linear-gradient(90deg, #ffb03a, #ff7f29);
+  color: #fff; font-size: 1rem; font-weight: 800; letter-spacing: 0.2em;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.zou-login-btn:active { transform: scale(0.97); opacity: 0.9; }
+.zou-login-btn.zou-btn--disabled { opacity: 0.4; pointer-events: none; }
+.zou-login-pill {
+  width: 100%; height: 3rem; border-radius: 1.5rem; margin-top: 0.875rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: #f4f5f7; font-size: 0.9375rem; font-weight: 700; color: #222;
+  transition: transform 0.15s ease;
+}
+.zou-login-pill:active { transform: scale(0.97); }
+.zou-login-pill__ico { font-size: 1.125rem; }
+.zou-login-pill__ico--wechat { color: #2aae67; }
+.zou-login-pill__ico--qq { color: #3a8cff; }
+.zou-login-agree {
+  display: flex; align-items: center; justify-content: center; gap: 0.4375rem;
+  margin: 1rem 0 0.375rem; font-size: 0.6875rem; color: #8a8a8a; cursor: pointer;
+}
+.zou-login-agree__radio {
+  width: 0.875rem; height: 0.875rem; border-radius: 50%; flex-shrink: 0;
+  border: 0.0625rem solid #c0c0c0; position: relative; transition: all 0.2s ease;
+}
+.zou-login-agree__radio.zou-on { border-color: var(--zou-accent); background: var(--zou-accent); }
+.zou-login-agree__radio.zou-on::after {
+  content: ''; position: absolute; left: 0.25rem; top: 0.09rem;
+  width: 0.25rem; height: 0.4375rem; border: solid #fff; border-width: 0 0.0625rem 0.0625rem 0;
+  transform: rotate(45deg);
+}
+.zou-login-agree a { color: #5a87d8; }
+.zou-login-switch { text-align: center; font-size: 0.75rem; color: #9a9a9a; margin: 0.75rem 0 1.5rem; }
+.zou-login-switch a { color: var(--zou-accent); font-weight: 700; }
+.zou-login-other { display: flex; align-items: center; gap: 0.75rem; margin: 1.75rem 2rem 1.125rem; color: #b0b0b0; font-size: 0.6875rem; }
+.zou-login-other::before, .zou-login-other::after { content: ''; flex: 1; height: 0.0625rem; background: #ececec; }
+.zou-login-ways { display: flex; justify-content: center; gap: 3rem; padding-bottom: 2rem; }
+.zou-login-way { text-align: center; transition: transform 0.15s ease; }
+.zou-login-way:active { transform: scale(0.9); }
+.zou-login-way__ico {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; margin: 0 auto;
+  background: #f4f5f7; display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; color: #333;
+}
+.zou-login-way p { font-size: 0.625rem; color: #8a8a8a; margin-top: 0.4375rem; }
+
+/* ---------- 14.12 详情页（detail.html：播放器 + 浅色内容卡） ---------- */
+body.zou-dpage { background: #f7f8fa; color: #1f1f1f; }
+.zou-player { position: relative; height: 13.125rem; background: #05080f; overflow: hidden; }
+.zou-player__img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72); }
+.zou-player__btn {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  width: 4.25rem; height: 4.25rem; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32); color: #fff; font-size: 2rem;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(0.2rem);
+  animation: zou-breathe 1.8s ease-in-out infinite;
+}
+.zou-player__back {
+  position: absolute; left: 0.75rem; top: 0.75rem; z-index: 3;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: rgba(5, 8, 15, 0.45); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.zou-flow-tip {
+  background: #16181d; color: #d8d8d8; font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.5rem 0.875rem;
+}
+.zou-flow-tip__close { color: #31d0c6; font-weight: 600; }
+.zou-dcard {
+  background: #f7f8fa; border-radius: 1.25rem 1.25rem 0 0;
+  margin-top: -1.25rem; position: relative; z-index: 2;
+  padding: 1rem 0.875rem 0.5rem;
+}
+.zou-dcard__head { display: flex; align-items: center; justify-content: space-between; }
+.zou-dcard__title { font-size: 1.1875rem; font-weight: 800; }
+.zou-dcard__fold { font-size: 1rem; color: #666; transition: transform 0.3s ease; }
+.zou-dcard__fold.zou-closed { transform: rotate(180deg); }
+.zou-dcard__summary { font-size: 0.8125rem; line-height: 1.75; color: #444; margin-top: 0.625rem; overflow: hidden; transition: max-height 0.3s ease; }
+.zou-dcard__summary.zou-closed { max-height: 0 !important; margin-top: 0; }
+.zou-dmeta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.875rem; margin-top: 0.75rem; overflow: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; }
+.zou-dmeta.zou-closed { max-height: 2.6rem !important; opacity: 0.85; }
+.zou-dmeta__row { font-size: 0.8125rem; min-width: 0; }
+.zou-dmeta__label { color: #9a9a9a; }
+.zou-dmeta__value { color: #111; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; max-width: 100%; vertical-align: bottom; }
+.zou-dmeta__value .zou-tag { margin-right: 0.25rem; }
+.zou-dmeta__fold { text-align: right; font-size: 0.75rem; color: var(--zou-accent); font-weight: 600; grid-column: 2; }
+.zou-dtabs { display: flex; align-items: center; gap: 1.125rem; padding: 0.875rem 0 0.625rem; }
+.zou-dtab { font-size: 0.875rem; color: #8a8a8a; transition: all 0.2s ease; }
+.zou-dtab--active { font-size: 1rem; font-weight: 800; color: #111; }
+.zou-dtabs__arrow { margin-left: auto; color: #b0b0b0; font-size: 0.875rem; }
+.zou-dactors { display: flex; gap: 0.625rem; overflow-x: auto; padding-bottom: 0.375rem; }
+.zou-dactor { flex: 0 0 4.5rem; text-align: left; }
+.zou-dactor__pic { width: 4.5rem; height: 4.5rem; border-radius: 0.5rem; object-fit: cover; background: #e8e8ec; }
+.zou-dactor__name { font-size: 0.75rem; font-weight: 600; margin-top: 0.4375rem; background: #fff; border-radius: 0.3125rem; padding: 0.1875rem 0.375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-dactor__role { font-size: 0.625rem; color: #9a9a9a; margin-top: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-dstills__head { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 0 0.5625rem; }
+.zou-dstills__head b { font-size: 1rem; }
+.zou-dstills__head span { font-size: 0.75rem; color: #9a9a9a; }
+.zou-dstills__row { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
+.zou-dstill { flex: 0 0 9.5rem; height: 6rem; border-radius: 0.5rem; object-fit: cover; }
+
+/* 详情页浅色适配：AI 面板 / 评论 / 收藏按钮 */
+.zou-dpage .zou-panel { background: #fff; color: #333; box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.04); }
+.zou-dpage .zou-panel__title { color: #111; }
+.zou-dpage .zou-ai-box__text { color: #555; }
+.zou-dpage .zou-comment__name { color: #666; }
+.zou-dpage .zou-comment__content { color: #222; }
+.zou-dpage .zou-comment__time { color: #a0a0a0; }
+.zou-dpage .zou-comment { border-bottom-color: #f2f2f2; }
+.zou-dpage .zou-btn { background: linear-gradient(90deg, #ffb03a, #ff7f29); }
+.zou-dpage .zou-btn--ghost { background: #fff; border: 0.0625rem solid var(--zou-accent); color: var(--zou-accent); }
+.zou-dpage .zou-chat__msg--ai { background: #f4f5f7; color: #333; }
+.zou-dpage .zou-chat__input { background: #f4f5f7; color: #333; }
+.zou-dpage .zou-chat { background: #f7f8fa; }
+.zou-dpage .zou-chat__head { border-bottom-color: #eee; color: #111; }
+.zou-dpage .zou-chat__foot { border-top-color: #eee; }
+.zou-dpage .zou-scroll-x .zou-card { background: #fff; }
+.zou-dpage .zou-card__title { color: #222; }
+
+/* ==========================================================
+   15. 登录/注册浅色重构 + 详情页 2026 版（邹欣茹 24002120217 2026-12-02）
+   ========================================================== */
+
+/* ---------- 15.1 登录/注册：白底浅色风（图6） ---------- */
+body.zou-auth-light { background: #fff; color: #222; }
+.zou-auth-x { position: absolute; right: 1.25rem; top: 1.25rem; font-size: 1.5rem; color: #222; z-index: 2; padding: 0.25rem; }
+.zou-logo-play { display: block; width: 7.5rem; height: 7.5rem; margin: 4.5rem auto 3rem; }
+.zou-logo-play--sm { width: 5rem; height: 5rem; margin: 3rem auto 2rem; }
+.zou-auth-light .zou-auth__title { color: #111; }
+.zou-auth-light .zou-auth__sub { color: #999; }
+.zou-auth-light .zou-form-item__label { color: #888; }
+.zou-auth-light .zou-input-wrap { background: #f4f5f7; border: none; border-radius: 1.5rem; }
+.zou-auth-light .zou-input-wrap:focus-within { box-shadow: 0 0 0 0.09375rem rgba(255, 127, 41, 0.45); }
+.zou-auth-light .zou-input-wrap .zou-icon { color: #999; }
+.zou-auth-light .zou-input::placeholder { color: #b3b3b3; }
+.zou-auth-light .zou-form-row a, .zou-auth-light .zou-auth__switch a { color: var(--zou-accent); }
+.zou-canvas-captcha--light { border-radius: 1.25rem; }
+.zou-btn-wx, .zou-btn-qq {
+  width: 100%; height: 3rem; border-radius: 1.5rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: #f4f5f7; color: #222; font-size: 0.9375rem; font-weight: 700;
+  transition: transform 0.15s ease;
+}
+.zou-btn-wx:active, .zou-btn-qq:active { transform: scale(0.97); }
+.zou-btn-wx .zou-ico-dot, .zou-btn-qq .zou-ico-dot { font-size: 1.25rem; }
+.zou-ico-dot--wx { color: #2aae67; }
+.zou-ico-dot--qq { color: #4f9cf0; }
+.zou-ico-dot--wx::after { content: ''; }
+.zou-wx-ico { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #2aae67; position: relative; }
+.zou-wx-ico::after { content: ''; position: absolute; left: 0.25rem; top: 0.45rem; width: 0.3125rem; height: 0.3125rem; border-radius: 50%; background: #fff; box-shadow: 0.4375rem 0 0 #fff; }
+.zou-qq-ico { width: 1.0625rem; height: 1.25rem; background: #4f9cf0; border-radius: 0.53125rem 0.53125rem 0.25rem 0.25rem; position: relative; }
+.zou-qq-ico::before { content: ''; position: absolute; left: -0.1875rem; top: 0.25rem; width: 0.375rem; height: 0.625rem; background: #4f9cf0; border-radius: 50%; }
+.zou-qq-ico::after { content: ''; position: absolute; right: -0.1875rem; top: 0.25rem; width: 0.375rem; height: 0.625rem; background: #4f9cf0; border-radius: 50%; }
+.zou-agree-row { display: flex; align-items: center; justify-content: center; gap: 0.4375rem; margin-top: 1.125rem; font-size: 0.75rem; color: #666; }
+.zou-agree-check {
+  width: 1rem; height: 1rem; border-radius: 50%; flex-shrink: 0;
+  border: 0.0625rem solid #c3c3c3; position: relative;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.zou-agree-check--on { background: var(--zou-accent); border-color: var(--zou-accent); }
+.zou-agree-check--on::after {
+  content: ''; position: absolute; left: 0.3125rem; top: 0.14rem;
+  width: 0.22rem; height: 0.44rem;
+  border: solid #fff; border-width: 0 0.09375rem 0.09375rem 0;
+  transform: rotate(42deg);
+}
+.zou-agree-row b { font-weight: 600; color: #333; }
+.zou-other-login { display: flex; align-items: center; gap: 0.875rem; margin: 1.75rem 2.5rem 1.125rem; font-size: 0.75rem; color: #b3b3b3; }
+.zou-other-login::before, .zou-other-login::after { content: ''; flex: 1; height: 0.0625rem; background: #ececec; }
+.zou-other-icons { display: flex; justify-content: center; gap: 3.5rem; }
+.zou-other-item { text-align: center; transition: transform 0.15s ease; }
+.zou-other-item:active { transform: scale(0.92); }
+.zou-other-item__ico {
+  width: 3rem; height: 3rem; border-radius: 50%; background: #f4f5f7;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; color: #222;
+}
+.zou-other-item p { font-size: 0.6875rem; color: #666; margin-top: 0.4375rem; }
+
+/* ---------- 15.2 详情页 2026 版（图7：深色海报 + 白色圆角面板正文） ---------- */
+.zou-dhero { position: relative; background: #000; overflow: hidden; }
+.zou-dhero__img { width: 100%; height: 17rem; object-fit: cover; display: block; }
+.zou-dhero__back {
+  position: absolute; left: 0.75rem; top: 0.875rem; z-index: 3;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.38); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.zou-dhero__play {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 3;
+  width: 3.75rem; height: 3.75rem; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.5rem; backdrop-filter: blur(0.2rem);
+  transition: transform 0.15s ease;
+}
+.zou-dhero__play:active { transform: translate(-50%, -50%) scale(0.9); }
+.zou-dhero__flow {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  padding: 0.625rem 0.875rem 0.875rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+  display: flex; align-items: center; justify-content: space-between;
+  color: #fff; font-size: 0.8125rem;
+}
+.zou-dhero__flowtip { color: #35d0bd; font-size: 0.8125rem; }
+.zou-dpanel {
+  position: relative; z-index: 2; margin-top: -1.125rem;
+  background: #fff; border-radius: 1rem 1rem 0 0;
+  padding: 1rem 0.875rem 0.375rem; color: #222;
+}
+.zou-dpanel__titlerow { display: flex; align-items: center; justify-content: space-between; }
+.zou-dpanel__title { font-size: 1.25rem; font-weight: 800; }
+.zou-dpanel__fold { font-size: 1.125rem; color: #222; transition: transform 0.3s ease; }
+.zou-dpanel__fold--closed { transform: rotate(180deg); }
+.zou-dintro {
+  font-size: 0.8125rem; color: #555; line-height: 1.75; margin-top: 0.625rem;
+  max-height: 12rem; overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+}
+.zou-dintro--folded { max-height: 0; opacity: 0; margin-top: 0; }
+.zou-dgrid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem 1rem;
+  margin-top: 0.875rem; max-height: 20rem; overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+}
+.zou-dgrid--folded { max-height: 0; opacity: 0; margin-top: 0; }
+.zou-dgrid__item { font-size: 0.8125rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-dgrid__label { color: #9a9a9a; margin-right: 0.375rem; }
+.zou-dgrid__val { color: #222; font-weight: 600; }
+.zou-dgrid__val--score { color: var(--zou-accent); font-weight: 800; }
+.zou-dgrid__foldbtn {
+  grid-column: 2; justify-self: end;
+  display: flex; align-items: center; gap: 0.1875rem;
+  color: var(--zou-accent); font-size: 0.75rem; font-weight: 600;
+}
+.zou-dgrid__foldbtn .zou-icon { font-size: 0.625rem; transition: transform 0.3s ease; }
+.zou-dgrid__foldbtn--folded .zou-icon { transform: rotate(180deg); }
+.zou-dpeople-tabs { display: flex; align-items: center; gap: 1.375rem; margin-top: 1.125rem; }
+.zou-dpeople-tab { font-size: 0.9375rem; color: #999; transition: all 0.25s ease; }
+.zou-dpeople-tab--active { color: #111; font-size: 1.0625rem; font-weight: 800; }
+.zou-dpeople-tabs .zou-icon { margin-left: auto; color: #999; font-size: 0.875rem; }
+.zou-dpeople { display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.875rem 0 0.25rem; }
+.zou-dperson { flex: 0 0 3.75rem; }
+.zou-dperson__ava {
+  width: 3.75rem; height: 3.75rem; border-radius: 0.625rem;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.375rem; font-weight: 700;
+}
+.zou-dperson__ava--g1 { background: linear-gradient(145deg, #6e8ff7, #3c5bd0); }
+.zou-dperson__ava--g2 { background: linear-gradient(145deg, #ff9a6e, #e5543a); }
+.zou-dperson__ava--g3 { background: linear-gradient(145deg, #59d4a8, #23946b); }
+.zou-dperson__ava--g4 { background: linear-gradient(145deg, #c88bff, #7d4fd0); }
+.zou-dperson__ava--g5 { background: linear-gradient(145deg, #ffc85e, #e08a12); }
+.zou-dperson__ava--g6 { background: linear-gradient(145deg, #6ec6f5, #2a78c9); }
+.zou-dperson__name { font-size: 0.8125rem; font-weight: 700; margin-top: 0.4375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-dperson__role { font-size: 0.6875rem; color: #9a9a9a; margin-top: 0.1875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zou-stills { margin-top: 1.25rem; }
+.zou-stills__head { display: flex; align-items: center; justify-content: space-between; }
+.zou-stills__head b { font-size: 1rem; font-weight: 800; }
+.zou-stills__more { font-size: 0.75rem; color: #9a9a9a; }
+.zou-stills-scroll { display: flex; gap: 0.5rem; overflow-x: auto; margin-top: 0.625rem; }
+.zou-stills-scroll img { flex: 0 0 10.5rem; height: 6.25rem; object-fit: cover; border-radius: 0.5rem; }
+/* 详情页白色面板体系（AI/评论/推荐融入浅色） */
+body.zou-light .zou-panel { background: #fff; border-radius: 0.875rem; margin: 0.75rem 0.875rem; }
+body.zou-light .zou-ai-box__text { color: #555; }
+body.zou-light .zou-comment__content { color: #333; }
+body.zou-light .zou-comment__name, body.zou-light .zou-comment__time { color: #999; }
+body.zou-light .zou-chat { background: #fff; }
+body.zou-light .zou-chat__head, body.zou-light .zou-chat__foot { border-color: #f0f0f0; }
+body.zou-light .zou-chat__msg--ai { background: #f4f5f7; color: #333; }
+body.zou-light .zou-chat__input { background: #f4f5f7; color: #333; }
+.zou-dactions { display: flex; gap: 0.625rem; padding: 1rem 0.875rem 0; }
+.zou-dactions .zou-btn { flex: 1; height: 2.75rem; border-radius: 1.375rem; }
+.zou-btn--fav { background: #f4f5f7; color: #222; }
+.zou-btn--playbig { background: linear-gradient(90deg, #ff9a2e, #ff5218); color: #fff; }
+.zou-dsectitle { padding: 1rem 0.875rem 0; font-size: 1rem; font-weight: 800; }
+
+/* ==========================================================
+   16. 搜索页 2026 版（图8：浅色 App 搜索页：返回箭头+圆角输入框(麦克风)+"搜索"、
+       历史胶囊、榜单/找片 tab、榜单横滑白卡（热搜HOT+分类榜）、找片结果与热门词）
+   ========================================================== */
+
+/* ---------- 16.1 页头 ---------- */
+.zou-search-head {
+  display: flex; align-items: center; gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(247, 248, 250, 0.96);
+  backdrop-filter: blur(0.4rem);
+}
+.zou-search-head__back { flex-shrink: 0; font-size: 1.25rem; color: #222; transform: rotate(180deg); padding: 0.25rem; transition: transform 0.15s ease; }
+.zou-search-head__back:active { transform: rotate(180deg) scale(0.85); }
+.zou-search-head__box {
+  flex: 1; min-width: 0; height: 2.375rem;
+  display: flex; align-items: center; gap: 0.4375rem;
+  padding: 0 0.75rem; background: #eceef1; border-radius: 1.1875rem;
+  transition: box-shadow 0.2s ease;
+}
+.zou-search-head__box:focus-within { box-shadow: 0 0 0 0.0625rem rgba(255, 127, 41, 0.35); }
+.zou-search-head__lens { font-size: 0.875rem; color: #9a9a9a; }
+.zou-search-head__input { flex: 1; min-width: 0; font-size: 0.875rem; color: #222; }
+.zou-search-head__input::placeholder { color: #9a9a9a; }
+.zou-search-head__mic { flex-shrink: 0; font-size: 1.0625rem; color: #7a7f88; }
+.zou-search-head__btn { flex-shrink: 0; font-size: 0.9375rem; font-weight: 700; color: var(--zou-accent); padding: 0.25rem 0.125rem; }
+.zou-search-head__btn:active { opacity: 0.7; }
+
+/* ---------- 16.2 历史区 ---------- */
+.zou-shistory { padding: 0.875rem 0.875rem 0.25rem; }
+.zou-shistory__head { display: flex; align-items: center; justify-content: space-between; }
+.zou-shistory__head b { font-size: 1.0625rem; font-weight: 800; color: #1f1f1f; }
+.zou-shistory__clear { font-size: 0.9375rem; color: #9a9a9a; padding: 0.25rem; }
+.zou-shistory__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.zou-shistory__none { margin-top: 0.75rem; font-size: 0.8125rem; color: #b3b7bf; }
+
+/* 历史词/热门词浅灰圆角胶囊（浅色主题覆盖） */
+body.zou-light .zou-chip { background: #eceef1; color: #333; }
+body.zou-light .zou-chip:active { background: #e0e3e8; color: #333; }
+
+/* ---------- 16.3 榜单 / 找片 tab 行 ---------- */
+.zou-stabs { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 0.875rem 0.5rem; }
+.zou-stabs__item {
+  position: relative; font-size: 0.9375rem; color: #9a9a9a;
+  padding-bottom: 0.4375rem; transition: all 0.25s ease;
+}
+.zou-stabs__item--active { font-size: 1.0625rem; font-weight: 800; color: #111; }
+.zou-stabs__item--active::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0;
+  width: 1.25rem; height: 0.1875rem; border-radius: 0.125rem;
+  background: var(--zou-accent);
+}
+
+/* ---------- 16.4 榜单视图：横向滑动白色圆角卡 ---------- */
+.zou-srank { display: flex; gap: 0.75rem; padding: 0.625rem 0.875rem 0.875rem; overflow-x: auto; }
+.zou-srank__card {
+  flex: 0 0 86%; background: #fff; border-radius: 0.875rem;
+  padding: 0.875rem 0.875rem 0.375rem;
+  box-shadow: 0 0.125rem 0.625rem rgba(17, 24, 39, 0.05);
+}
+.zou-srank__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; }
+.zou-srank__head b { font-size: 1.0625rem; font-weight: 800; color: #222; }
+.zou-srank__head .zou-icon { font-size: 0.75rem; color: #bfc3ca; }
+/* 热搜HOT：红橙渐变标题字 + HOT 小标 */
+.zou-srank__head--hot b,
+.zou-srank__head--hot .zou-srank__hot {
+  background: linear-gradient(90deg, #ff3c3c, #ff7a00);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.zou-srank__hot { font-style: normal; font-size: 0.75rem; font-weight: 800; margin-left: 0.3125rem; }
+/* 编号列表行 */
+.zou-srank__row { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0; }
+.zou-srank__no {
+  flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 0.375rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8125rem; font-weight: 800; font-style: normal; color: #b6bac2;
+}
+.zou-srank__no--1 { background: linear-gradient(135deg, #ff4747, #e6272e); color: #fff; }
+.zou-srank__no--2 { background: linear-gradient(135deg, #ff8b2c, #ff6a00); color: #fff; }
+.zou-srank__no--3 { background: linear-gradient(135deg, #ffc12c, #ffa000); color: #fff; }
+.zou-srank__poster { flex-shrink: 0; width: 3.75rem; height: 5rem; object-fit: cover; border-radius: 0.5rem; background: #f0f1f4; }
+.zou-srank__info { flex: 1; min-width: 0; }
+.zou-srank__title {
+  display: block; font-size: 0.9375rem; font-weight: 700; color: #222;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.zou-srank__badges { display: flex; gap: 0.375rem; margin-top: 0.3125rem; overflow: hidden; }
+.zou-srank__badge {
+  flex-shrink: 0; font-style: normal; font-size: 0.6875rem; line-height: 1.5;
+  color: var(--zou-accent); border: 0.0625rem solid var(--zou-accent);
+  border-radius: 0.75rem; padding: 0 0.4375rem; white-space: nowrap;
+}
+.zou-srank__meta {
+  display: block; margin-top: 0.3125rem; font-size: 0.75rem; color: #9a9a9a;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------- 16.5 找片视图：结果网格浅色覆盖 + 空状态放大镜 ---------- */
+body.zou-light .zou-section__title { color: #222; }
+body.zou-light .zou-section__more { color: #999; }
+body.zou-light .zou-chip-head { color: #1f1f1f; }
+body.zou-light .zou-card { background: #fff; box-shadow: 0 0.125rem 0.625rem rgba(17, 24, 39, 0.06); }
+body.zou-light .zou-card__title { color: #222; }
+body.zou-light .zou-card__desc { color: #999; }
+.zou-sfind { padding-bottom: 0.875rem; }
+.zou-sfind__empty { text-align: center; padding: 2.75rem 0 1.5rem; color: #9a9a9a; font-size: 0.8125rem; }
+/* CSS 画放大镜：圆环镜片 + 45° 镜柄 */
+.zou-sfind__lens {
+  position: relative; display: block;
+  width: 3.5rem; height: 3.5rem; margin: 0 auto 0.875rem;
+  border: 0.3125rem solid #d9dde3; border-radius: 50%;
+}
+.zou-sfind__lens::after {
+  content: ''; position: absolute; right: -1.125rem; bottom: -0.375rem;
+  width: 1.625rem; height: 0.375rem; border-radius: 0.25rem;
+  background: #d9dde3; transform: rotate(45deg);
+}

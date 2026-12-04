@@ -1,0 +1,105 @@
+<!--
+  文件名：login.html（登录页）
+  作者：邹欣茹  学号：24002120217
+  时间：2026-11-27（2026-12-02 按 2026 版腾讯视频 App 登录页重构为浅色白底）
+  说明：三级项目登录页 —— 右上角关闭 X、纯 CSS/SVG 三色播放 Logo、
+        账号登录表单（用户名/密码/canvas 图形验证码）、微信/QQ 装饰胶囊按钮、
+        协议勾选行、"其他登录方式"扫码/手机圆形图标按钮
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>zou 视频 - 登录</title>
+  <link rel="stylesheet" href="fonts/zou-iconfont.css">
+  <link rel="stylesheet" href="css/zouxinru.css">
+</head>
+<body class="zou-login-page">
+  <div class="zou-login">
+    <!-- 右上角关闭 X：返回首页 -->
+    <a class="zou-login-close zou-icon zou-icon-close" href="index.html"></a>
+
+    <!-- 品牌 Logo：三色播放三角形（纯 SVG 内联，无图片素材） -->
+    <div class="zou-login-logo">
+      <svg viewBox="0 0 120 120" aria-label="zou视频播放标志">
+        <!-- 橙色层（左） -->
+        <polygon points="34,26 34,94 92,60" fill="#ff8a00" stroke="#ff8a00"
+                 stroke-width="10" stroke-linejoin="round" transform="translate(-11,0)"/>
+        <!-- 绿色层（中） -->
+        <polygon points="34,26 34,94 92,60" fill="#3ecf3e" stroke="#3ecf3e"
+                 stroke-width="10" stroke-linejoin="round" transform="translate(-2,0)"/>
+        <!-- 蓝色层（右大） -->
+        <polygon points="40,18 40,102 104,60" fill="#2aa4f4" stroke="#2aa4f4"
+                 stroke-width="12" stroke-linejoin="round"/>
+        <!-- 中心白色小三角 -->
+        <polygon points="56,38 56,82 92,60" fill="#ffffff" stroke="#ffffff"
+                 stroke-width="8" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="zou-login-title">欢迎回来</div>
+    <div class="zou-login-sub">登录后可收藏影片、发表评论、同步观看历史</div>
+
+    <!-- 账号登录表单（原有全部逻辑保留） -->
+    <div class="zou-form-item">
+      <label class="zou-form-item__label">用户名</label>
+      <div class="zou-input-wrap">
+        <span class="zou-icon zou-icon-user"></span>
+        <input class="zou-input" id="zouLoginName" placeholder="4~16 位字母开头的用户名" maxlength="16">
+      </div>
+      <div class="zou-form-err" id="zouLoginNameErr"></div>
+    </div>
+
+    <div class="zou-form-item">
+      <label class="zou-form-item__label">密码</label>
+      <div class="zou-input-wrap">
+        <span class="zou-icon zou-icon-star"></span>
+        <input class="zou-input" id="zouLoginPwd" type="password" placeholder="至少 6 位密码" maxlength="20">
+        <span class="zou-input-eye zou-icon zou-icon-search" id="zouLoginEye"></span>
+      </div>
+      <div class="zou-form-err" id="zouLoginPwdErr"></div>
+    </div>
+
+    <div class="zou-form-item">
+      <label class="zou-form-item__label">图形验证码（点击图片刷新）</label>
+      <div class="zou-input-wrap">
+        <input class="zou-input" id="zouLoginCaptcha" placeholder="请输入右侧验证码" maxlength="4">
+        <canvas id="zouCaptchaCanvas" class="zou-canvas-captcha" width="110" height="40"></canvas>
+      </div>
+      <div class="zou-form-err" id="zouLoginCaptchaErr"></div>
+    </div>
+
+    <button class="zou-login-btn" id="zouLoginBtn">登 录</button>
+
+    <!-- 协议勾选行 -->
+    <div class="zou-login-agree" id="zouAgreeRow">
+      <span class="zou-login-agree__radio" id="zouAgreeRadio"></span>
+      <span>同意<a href="javascript:void(0)" id="zouAgreeSvc">《用户服务协议》</a>及<a href="javascript:void(0)" id="zouAgreePri">《基本功能隐私保护指引》</a></span>
+    </div>
+    <div class="zou-login-switch">没有账号？<a href="register.html">去注册</a></div>
+
+    <!-- 装饰胶囊按钮：微信 / QQ（点击仅 toast 提示） -->
+    <button class="zou-login-pill" id="zouWechatBtn"><span class="zou-icon zou-icon-chat zou-login-pill__ico zou-login-pill__ico--wechat"></span>微信登录</button>
+    <button class="zou-login-pill" id="zouQqBtn"><span class="zou-icon zou-icon-user zou-login-pill__ico zou-login-pill__ico--qq"></span>QQ登录</button>
+
+    <!-- 其他登录方式 -->
+    <div class="zou-login-other">其他登录方式</div>
+    <div class="zou-login-ways">
+      <div class="zou-login-way" id="zouWayScan"><div class="zou-login-way__ico zou-icon zou-icon-scan"></div><p>扫码</p></div>
+      <div class="zou-login-way" id="zouWayPhone"><div class="zou-login-way__ico zou-icon zou-icon-film"></div><p>手机</p></div>
+    </div>
+  </div>
+
+  <!-- 底部导航（全站统一 5 页签，登录页无高亮项） -->
+  <nav class="zou-tabbar zou-tabbar--light">
+    <a class="zou-tabbar__item" href="index.html"><span class="zou-icon zou-icon-home"></span>首页</a>
+    <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-film"></span>短剧</a>
+    <a class="zou-tabbar__item" href="vip.html"><span class="zou-icon zou-icon-vip"></span>会员专区</a>
+    <a class="zou-tabbar__item" href="goods.html"><span class="zou-icon zou-icon-grid"></span>好物</a>
+    <a class="zou-tabbar__item" href="profile.html"><span class="zou-icon zou-icon-user"></span>个人中心</a>
+  </nav>
+
+  <script src="js/zou-common.js"></script>
+  <script src="js/zou-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!--
+  文件名：index.html（首页）
+  作者：邹欣茹  学号：24002120217
+  时间：2026-11-27（2026-12-02 按 2026 版腾讯视频 App 界面重构）
+  说明：三级项目前台首页 —— canvas 粒子背景、胶囊搜索页头、二级导航、
+        大圆角轮播卡、VIP 续费提示条、热门推荐两列卡片
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>zou 视频 - 首页</title>
+  <link rel="stylesheet" href="fonts/zou-iconfont.css">
+  <link rel="stylesheet" href="css/zouxinru.css">
+</head>
+<body>
+  <div class="zou-page">
+    <!-- 顶部 hero 区：canvas 粒子 + 页头 + 二级导航 + 轮播 -->
+    <section class="zou-hero">
+      <canvas id="zouParticleCanvas" class="zou-canvas-bg"></canvas>
+      <!-- 页头：汉堡菜单 + 胶囊搜索框 + 圆形徽标 -->
+      <header class="zou-header zou-header--home">
+        <span class="zou-home-menu zou-icon zou-icon-grid" id="zouHomeMenu"></span>
+        <a class="zou-home-search" href="search.html">
+          <span class="zou-icon zou-icon-search"></span>
+          <span class="zou-home-search__kw">现在就出发</span>
+          <span class="zou-home-search__sep"></span>
+          <span>筛选</span>
+        </a>
+        <span class="zou-home-badge zou-icon zou-icon-vip" id="zouHomeBadge"></span>
+      </header>
+      <!-- 二级导航 tab 行（电视剧/动漫 动态绑定分类 id 跳转列表页） -->
+      <nav class="zou-subnav" id="zouSubnav" style="margin-top: var(--zou-header-h)">
+        <a class="zou-subnav__item" href="javascript:void(0)">短视频</a>
+        <a class="zou-subnav__item zou-subnav__item--active" href="index.html">首页</a>
+        <a class="zou-subnav__item" href="javascript:void(0)">见非凡</a>
+        <a class="zou-subnav__item" href="list.html?cid=1" data-cid="1">电视剧</a>
+        <a class="zou-subnav__item" href="list.html?cid=3" data-cid="3">动漫</a>
+        <span class="zou-subnav__arrow zou-icon zou-icon-arrow"></span>
+      </nav>
+      <!-- 轮播大圆角卡片（数据驱动渲染） -->
+      <div class="zou-carousel zou-carousel--card" id="zouCarousel">
+        <div class="zou-carousel__track" id="zouCarouselTrack"></div>
+        <div class="zou-carousel__dots zou-carousel__dots--left" id="zouCarouselDots"></div>
+      </div>
+    </section>
+
+    <!-- VIP 续费提示条（纯展示） -->
+    <div class="zou-vip-tip">
+      <img class="zou-vip-tip__avatar" src="images/avatar.png" alt="会员头像">
+      <div>
+        <div class="zou-vip-tip__t1">会员已过期139天</div>
+        <div class="zou-vip-tip__t2">续费即享首月特惠，精彩不断</div>
+      </div>
+      <span class="zou-vip-tip__btn" id="zouVipTipBtn">续费会员</span>
+    </div>
+
+    <!-- 热门推荐 -->
+    <section class="zou-section">
+      <div class="zou-section__head">
+        <div class="zou-section__title"><span class="zou-icon zou-icon-fire"></span>热门推荐</div>
+        <a class="zou-section__more" href="rank.html">全部 <span class="zou-icon zou-icon-arrow"></span></a>
+      </div>
+    </section>
+    <div class="zou-grid" id="zouHotGrid"></div>
+    <div class="zou-loading" id="zouHotLoading"><img class="zou-loading__img" src="images/loading.gif" alt="加载中"> 加载中...</div>
+
+    <footer class="zou-footer">
+      zou视频 · 《高级网页设计I》三级项目<br>
+      制作：邹欣茹 24002120217 · 2026年11月
+    </footer>
+  </div>
+
+  <!-- 底部导航（全站统一 5 页签） -->
+  <nav class="zou-tabbar">
+    <a class="zou-tabbar__item zou-tabbar__item--active" href="index.html"><span class="zou-icon zou-icon-home"></span>首页</a>
+    <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-film"></span>短剧</a>
+    <a class="zou-tabbar__item" href="vip.html"><span class="zou-icon zou-icon-vip"></span>会员专区</a>
+    <a class="zou-tabbar__item" href="goods.html"><span class="zou-icon zou-icon-grid"></span>好物</a>
+    <a class="zou-tabbar__item" href="profile.html"><span class="zou-icon zou-icon-user"></span>个人中心</a>
+  </nav>
+
+  <script src="js/zou-common.js"></script>
+  <script src="js/zou-index.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!--
+  文件名：vip.html（会员专区）
+  作者：邹欣茹  学号：24002120217
+  时间：2026-12-02
+  说明：三级项目会员专区页（2026 版腾讯视频 App 界面）—— 用户信息行、
+        大米黄 VIP 权益卡（三 tab 切换 + 2×3 权益图标网格 + CTA）、
+        子 tab 面板切换、TODAY 日历卡与影片宣传卡（横向滚动）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>zou 视频 - 会员专区</title>
+  <link rel="stylesheet" href="fonts/zou-iconfont.css">
+  <link rel="stylesheet" href="css/zouxinru.css">
+</head>
+<body class="zou-light">
+  <div class="zou-page">
+    <!-- 顶部用户行 -->
+    <div class="zou-vip-top">
+      <div>
+        <div class="zou-vip-top__name"><span id="zouVipNickname">未登录</span><span class="zou-vip-badge">VIPO</span></div>
+        <div class="zou-vip-top__days" id="zouVipDays">等待你回归的第139天，期待重逢</div>
+      </div>
+      <div class="zou-vip-top__nums">
+        <div><div class="zou-vip-top__num" id="zouVipPower">0</div><div class="zou-vip-top__label">V力值</div></div>
+        <div><div class="zou-vip-top__num" id="zouVipPoint">0</div><div class="zou-vip-top__label">积分</div></div>
+      </div>
+    </div>
+
+    <!-- 大米黄色 VIP 卡片：三 tab + 权益网格 + CTA -->
+    <div class="zou-vip-card">
+      <div class="zou-vip-card__tabs" id="zouVipCardTabs">
+        <div class="zou-vip-card__tab zou-vip-card__tab--active" data-vt="vip">VIP<small>基础视听权益</small></div>
+        <div class="zou-vip-card__tab" data-vt="svip">SVIP<small>更多增值权益</small></div>
+        <div class="zou-vip-card__tab" data-vt="other">其他套餐<small>JUMP/家庭卡</small></div>
+      </div>
+      <div class="zou-vip-grid" id="zouVipGrid"></div>
+      <div class="zou-vip-cta" id="zouVipCta">老友回归享VIP首月特惠</div>
+    </div>
+
+    <!-- 子 tab 行 + 面板 -->
+    <div class="zou-vip-subtabs" id="zouVipSubtabs">
+      <span class="zou-vip-subtab zou-vip-subtab--active" data-st="领权益">领权益</span>
+      <span class="zou-vip-subtab" data-st="领会员">领会员</span>
+      <span class="zou-vip-subtab" data-st="花积分">花积分</span>
+      <span class="zou-vip-subtab" data-st="联合会员">联合会员</span>
+      <span class="zou-vip-subtab zou-vip-subtab--assist" data-st="小助手"><span class="zou-icon zou-icon-chat"></span> 小助手</span>
+    </div>
+    <div class="zou-vip-panel" id="zouVipPanel"></div>
+
+    <!-- TODAY 区 -->
+    <div class="zou-vip-today">
+      <span class="zou-vip-today__title">TODAY</span>
+      <span class="zou-cal-icon"></span>
+    </div>
+    <div class="zou-vip-cards">
+      <div class="zou-date-card" id="zouDateCard">
+        <div class="zou-date-card__t1">购礼包赠入场券<br>见证荣耀时刻</div>
+        <div class="zou-date-card__t2">2026 腾讯视频星光大赏</div>
+        <div class="zou-date-card__day"><b id="zouDateDay">--</b><span id="zouDateMonth">--月</span></div>
+      </div>
+      <a class="zou-film-card" id="zouFilmCard" href="detail.html">
+        <img src="images/banner1.jpg" alt="影片宣传" id="zouFilmImg">
+        <div class="zou-film-card__t" id="zouFilmTitle">加载中...</div>
+      </a>
+    </div>
+
+    <footer class="zou-footer">
+      zou视频 · 《高级网页设计I》三级项目<br>
+      制作：邹欣茹 24002120217 · 2026年11月
+    </footer>
+  </div>
+
+  <!-- 底部导航（全站统一 5 页签） -->
+  <nav class="zou-tabbar zou-tabbar--light">
+    <a class="zou-tabbar__item" href="index.html"><span class="zou-icon zou-icon-home"></span>首页</a>
+    <a class="zou-tabbar__item" href="rank.html"><span class="zou-icon zou-icon-film"></span>短剧</a>
+    <a class="zou-tabbar__item zou-tabbar__item--active" href="vip.html"><span class="zou-icon zou-icon-vip"></span>会员专区</a>
+    <a class="zou-tabbar__item" href="goods.html"><span class="zou-icon zou-icon-grid"></span>好物</a>
+    <a class="zou-tabbar__item" href="profile.html"><span class="zou-icon zou-icon-user"></span>个人中心</a>
+  </nav>
+
+  <script src="js/zou-common.js"></script>
+  <script src="js/zou-vip.js"></script>
+</body>
+</html>

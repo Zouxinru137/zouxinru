@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><style>* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#1f1f1f; color:#d4d4d4; font:13px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+.topbar { display:flex; align-items:center; gap:10px; background:#181818; padding:10px 16px; border-bottom:1px solid #2b2b2b; position:sticky; top:0; }
+.topbar .logo { width:18px; height:18px; border-radius:4px; background:linear-gradient(135deg,#ff7f29,#ffb14e); }
+.topbar b { color:#e8e8e8; font-size:13px; }
+.topbar .model { margin-left:auto; font-size:11px; color:#9ca3af; border:1px solid #3c3c3c; border-radius:999px; padding:2px 10px; }
+.wrap { max-width:860px; margin:0 auto; padding:24px 20px 40px; }
+.user { display:flex; justify-content:flex-end; margin:22px 0; }
+.user .bubble { background:#2d4a7a; color:#eaf1fb; border-radius:14px 14px 4px 14px; padding:12px 16px; max-width:78%; white-space:pre-wrap; }
+.ai { display:flex; gap:12px; margin:22px 0; }
+.ai .avatar { width:26px; height:26px; border-radius:6px; background:linear-gradient(135deg,#ff7f29,#ffb14e); flex:none; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:700; }
+.ai .body { flex:1; min-width:0; }
+.ai .tag { font-size:11px; color:#9ca3af; margin-bottom:6px; }
+.ai .card { background:#252526; border:1px solid #333; border-radius:10px; padding:14px 16px; }
+.ai .card p { margin:6px 0; }
+code, pre { font-family:ui-monospace,Consolas,monospace; }
+pre { background:#161616; border:1px solid #333; border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:12px; line-height:1.6; color:#c8d3f0; margin:10px 0; }
+.k { color:#c586c0; } .s { color:#ce9178; } .f { color:#dcdcaa; } .c { color:#6a9955; }
+.file { display:flex; align-items:center; gap:8px; background:#2a2d2e; border:1px solid #3c3c3c; border-radius:8px; padding:8px 12px; margin:8px 0; font-size:12px; color:#a9b7c6; }
+.file b { color:#4ec9b0; }
+.think { color:#8b8b8b; font-size:12px; border-left:2px solid #3c3c3c; padding:4px 12px; margin:8px 0; }</style></head><body>
+<div class="topbar"><div class="logo"></div><b>Trae · AI 对话</b><span class="model">GLM-5.3-Flash</span></div><div class="wrap"><div class="user"><div class="bubble">我要整站登录门禁：没登录时打开任何页面都直接进入登录页，只有登录页和注册页可以访问；登录成功后进入主页面，如果是从被拦截页面跳来的要回跳原页面。用公共文件统一实现。</div></div><div class="ai"><div class="avatar">AI</div><div class="body">
+    <div class="tag">GLM-5.3-Flash · Trae AI 助手</div><div class="card"><p>已在 zou-common.js 顶部用 IIFE 统一拦截（登录后回跳原页面），实测：未登录开首页 → 登录页；带 token 开首页 → 正常渲染。</p>
+<pre><span class="c">// 全站登录门禁：除登录/注册页外，未登录一律先进入登录页</span>
+(<span class="k">function</span> () {
+  <span class="k">const</span> page = location.pathname.split(<span class="s">'/'</span>).pop() || <span class="s">'index.html'</span>;
+  <span class="k">const</span> openPages = [<span class="s">'login.html'</span>, <span class="s">'register.html'</span>];
+  <span class="k">if</span> (!openPages.includes(page) && !localStorage.getItem(<span class="s">'zou_token'</span>)) {
+    sessionStorage.setItem(<span class="s">'zou_back'</span>, page + location.search);
+    location.replace(<span class="s">'login.html'</span>);
+  }
+})();</pre></div></div></div></div></body></html>
