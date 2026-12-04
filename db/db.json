@@ -2,37 +2,37 @@
   "poems": [
   {
     "content": "对酒当歌，人生几何！譬如朝露，去日苦多。",
-    "pic": "https://gitee.com/wangyao_jsj/project2024_01/raw/master/img/6.jpg",
+    "pic": "images/poems/zxr_6.jpg",
     "title": "短歌行",
     "author": "曹操"
   },
   {
     "content": "雨前初见花间蕊，雨后全无叶底花。",
-    "pic": "https://gitee.com/wangyao_jsj/project2024_01/raw/master/img/2.jpg",
+    "pic": "images/poems/zxr_2.jpg",
     "title": "雨晴",
     "author": "王驾"
   },
   {
     "content": "花近高楼伤客心，万方多难此登临。",
-    "pic": "https://gitee.com/wangyao_jsj/project2024_01/raw/master/img/3.jpg",
+    "pic": "images/poems/zxr_3.jpg",
     "title": "登楼",
     "author": "杜甫"
   },
   {
     "content": "纤云弄巧，飞星传恨，银汉迢迢暗度。",
-    "pic": "https://gitee.com/wangyao_jsj/project2024_01/raw/master/img/4.jpg",
+    "pic": "images/poems/zxr_4.jpg",
     "title": "鹊桥仙·纤云弄巧",
     "author": "秦观"
   },
   {
     "content": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
-    "pic": "https://gitee.com/wangyao_jsj/project2024_01/raw/master/img/1.jpg",
+    "pic": "images/poems/zxr_1.jpg",
     "title": "静夜思",
     "author": "李白"
   },
   {
     "content": "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。",
-    "pic": "https://gitee.com/wangyao_jsj/project2024_01/raw/master/img/5.jpg",
+    "pic": "images/poems/zxr_5.jpg",
     "title": "春晓",
     "author": "孟浩然"
   }
