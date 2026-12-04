@@ -10,20 +10,19 @@
 
 ## 技术架构
 - 前台：HTML5 + CSS3 + 原生 JavaScript（ES6+），移动端 rem + Flex 布局
-- 后端：路径 A —— Node.js（Express）+ SQLite（node:sqlite 内置模块）
+- 后端：路径 A —— Node.js 内置 http 模块（零第三方依赖）+ SQLite（node:sqlite 内置模块）
 - 数据：接口返回统一 `{ code, message, data }` JSON，前端 fetch 数据驱动渲染
 - 图标：自制 zou-iconfont 字体图标（fontTools 生成，本地 fonts/ 目录）
-- 图表：ECharts（本地引入）
+- 图表：Canvas 2D 手绘柱状图与折线图（零第三方库）
 - LLM：后端接入大模型，实现"AI 剧情简介"与"AI 智能客服"功能
 - 安全：密码 sha256 + 盐值加密存储；token 登录态保持；后台接口鉴权拦截
 
 ## 本地运行步骤
 1. 安装 Node.js（≥22，需内置 node:sqlite 模块）
-2. 在项目根目录执行：
+2. 在项目根目录执行（零依赖，无需 npm install）：
    ```
-   npm install
    node backend/zou-seed.js    # 首次运行：建库并写入测试数据
-   node backend/server.js      # 启动服务，端口 3000
+   node backend/server.js      # 启动服务，端口 8217
    ```
 3. 浏览器访问 `http://localhost:8217/index.html`（建议 Chrome DevTools 手机模拟 375px）
 4. 后台管理：`http://localhost:8217/admin.html`（管理员账号 admin / 密码 zou123456）
