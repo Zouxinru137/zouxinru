@@ -1,9 +1,0 @@
-{
-  "name": "zou-video",
-  "version": "1.0.0",
-  "description": "三级项目 zou 视频站（零第三方依赖，Node 内置模块实现）",
-  "scripts": {
-    "start": "node backend/server.js"
-  },
-  "type": "commonjs"
-}
