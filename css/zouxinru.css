@@ -1017,6 +1017,7 @@ body.zou-admin-page .zou-pagination__btn { cursor: pointer; }
 
 /* ---------- 16.4 弹窗 ---------- */
 body.zou-admin-page .zou-modal { width: 560px; max-width: 92vw; }
+body.zou-admin-page .zou-modal .zou-input-wrap { background: var(--zou-card2); border-color: var(--zou-line); }
 body.zou-admin-page .zou-modal .zou-btn { cursor: pointer; }
 body.zou-admin-page .zou-modal__close { cursor: pointer; }
 body.zou-admin-page footer.zou-footer { padding: 6px 0 0; color: var(--zou-sub); }
