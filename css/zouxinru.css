@@ -950,6 +950,76 @@ body.zou-auth-light { background: #fff; color: #222; }
 .zou-auth-light .zou-auth__title { color: #111; }
 .zou-auth-light .zou-auth__sub { color: #999; }
 .zou-auth-light .zou-form-item__label { color: #888; }
+
+/* ==========================================================
+   16. 后台管理 PC 端布局（邹欣茹 24002120217 2026-12-09）
+   左侧导航栏 + 右侧内容区；html.zou-admin-root 锁定 16px 根字号
+   ========================================================== */
+html.zou-admin-root { font-size: 16px; }
+body.zou-admin-page { margin: 0; }
+.zoua-layout { display: flex; min-height: 100vh; align-items: stretch; }
+
+/* ---------- 16.1 左侧导航栏 ---------- */
+.zoua-side {
+  width: 236px; flex: none; box-sizing: border-box;
+  background: #0e1524; border-right: 1px solid var(--zou-line);
+  display: flex; flex-direction: column; padding: 20px 14px 16px;
+  position: sticky; top: 0; height: 100vh;
+}
+.zoua-logo { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; }
+.zoua-logo .zou-icon { font-size: 24px; color: var(--zou-accent); }
+.zoua-logo b { display: block; font-size: 16px; color: var(--zou-text); line-height: 1.2; }
+.zoua-logo small { display: block; font-size: 10px; color: var(--zou-sub); letter-spacing: 2px; margin-top: 3px; }
+.zoua-nav { display: flex; flex-direction: column; gap: 6px; }
+.zoua-nav .zoua-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box;
+  padding: 11px 12px; border: none; border-radius: 10px; background: none;
+  color: #a9b4c5; font-size: 14px; text-align: left; cursor: pointer; text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.zoua-nav .zoua-item .zou-icon { font-size: 16px; }
+.zoua-nav .zoua-item:hover { background: #1a2334; color: var(--zou-text); }
+.zoua-nav .zoua-item.zou-tabs__item--active {
+  background: linear-gradient(135deg, var(--zou-accent), var(--zou-accent2));
+  color: #fff; font-weight: 600;
+}
+.zoua-side__foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--zou-line); }
+.zoua-side__foot .zou-ai-badge { font-size: 12px; padding: 4px 8px; }
+.zoua-side__foot .zou-mini-btn { font-size: 12px; padding: 6px 10px; border-radius: 8px; }
+
+/* ---------- 16.2 右侧内容区 ---------- */
+.zoua-main { flex: 1; min-width: 0; padding: 24px 28px 18px; display: flex; flex-direction: column; gap: 18px; }
+.zoua-top { display: flex; align-items: flex-end; justify-content: space-between; }
+.zoua-top h1 { margin: 0; font-size: 21px; color: var(--zou-text); }
+.zoua-top p { margin: 4px 0 0; color: var(--zou-sub); font-size: 12px; }
+.zoua-dash { display: flex; flex-direction: column; gap: 16px; }
+body.zou-admin-page .zou-stat-cards { grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0; }
+body.zou-admin-page .zou-stat-card { padding: 16px 18px; }
+body.zou-admin-page .zou-stat-card__num { font-size: 26px; }
+body.zou-admin-page .zou-stat-card__label { font-size: 12px; }
+body.zou-admin-page .zou-chart-box { margin: 0; }
+body.zou-admin-page .zou-chart-box .zou-panel__title { font-size: 14px; }
+.zoua-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+body.zou-admin-page .zou-chart { height: 300px; }
+
+/* ---------- 16.3 工具条 / 表格 / 分页 ---------- */
+body.zou-admin-page .zou-toolbar { padding: 0; gap: 10px; }
+body.zou-admin-page .zou-toolbar .zou-searchbar__input { height: 34px; width: 280px; font-size: 13px; }
+body.zou-admin-page .zou-toolbar .zou-btn { height: 34px; padding: 0 16px; font-size: 13px; }
+body.zou-admin-page .zou-table-wrap { margin: 0; overflow: auto; }
+body.zou-admin-page .zou-table { font-size: 13px; }
+body.zou-admin-page .zou-table th { padding: 10px 12px; font-size: 12px; }
+body.zou-admin-page .zou-table td { padding: 9px 12px; }
+body.zou-admin-page .zou-table img { width: 44px; height: 58px; }
+body.zou-admin-page .zou-mini-btn { font-size: 12px; padding: 4px 8px; cursor: pointer; }
+body.zou-admin-page .zou-pagination { padding: 2px 0 0; justify-content: flex-start; }
+body.zou-admin-page .zou-pagination__btn { cursor: pointer; }
+
+/* ---------- 16.4 弹窗 ---------- */
+body.zou-admin-page .zou-modal { width: 560px; max-width: 92vw; }
+body.zou-admin-page .zou-modal .zou-btn { cursor: pointer; }
+body.zou-admin-page .zou-modal__close { cursor: pointer; }
+body.zou-admin-page footer.zou-footer { padding: 6px 0 0; color: var(--zou-sub); }
 .zou-auth-light .zou-input-wrap { background: #f4f5f7; border: none; border-radius: 1.5rem; }
 .zou-auth-light .zou-input-wrap:focus-within { box-shadow: 0 0 0 0.09375rem rgba(255, 127, 41, 0.45); }
 .zou-auth-light .zou-input-wrap .zou-icon { color: #999; }

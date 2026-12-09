@@ -38,7 +38,8 @@ function zouJson(res, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(200, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Content-Length': Buffer.byteLength(body)
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store'
   });
   res.end(body);
   res.zouEnded = true;

@@ -1,83 +1,113 @@
-<!--
-  文件名：admin.html（后台管理，单页应用）
-  作者：邹欣茹  学号：24002120217
-  时间：2026-11-27
-  说明：三级项目后台管理 —— 页面加载校验管理员登录态（未登录跳转/拦截），
-        仪表盘（Canvas 2D 手绘图表，零第三方依赖，数据来自统计接口）、
-        视频/分类/用户三实体的增删改查 + 搜索 + 分页
--->
 <!DOCTYPE html>
+<!--
+  文件: admin.html 后台管理系统（PC 端布局：左侧导航 + 内容区）
+  作者: 邹欣茹 24002120217
+  时间: 2026-11-28 创建 / 2026-12-09 改版 PC 布局
+  说明: 三实体增删改查 + 搜索 + 分页 + Canvas 仪表盘；仅管理员可访问
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>zou 视频 - 后台管理</title>
-  <link rel="stylesheet" href="fonts/zou-iconfont.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理系统 - zou视频</title>
+  <script>/* 后台为 PC 端布局：锁定根字号为 16px（邹欣茹 24002120217） */
+    document.documentElement.classList.add('zou-admin-root');</script>
   <link rel="stylesheet" href="css/zouxinru.css">
+  <link rel="stylesheet" href="css/zou-iconfont.css">
 </head>
-<body>
-  <div class="zou-page zou-admin-wrap">
-    <!-- 后台页头 -->
-    <div class="zou-admin-head">
-      <div class="zou-section__title"><span class="zou-icon zou-icon-chart"></span>zou视频后台管理系统</div>
-      <div style="display:flex;align-items:center;gap:0.5rem">
-        <span class="zou-ai-badge" id="zouAdminUser">-</span>
-        <a href="index.html" class="zou-mini-btn zou-mini-btn--edit">前台</a>
-        <a href="javascript:void(0)" id="zouAdminLogout" class="zou-mini-btn zou-mini-btn--del">退出</a>
+<body class="zou-admin-page">
+  <div class="zoua-layout" id="zouTop">
+
+    <!-- ===== 左侧导航栏 ===== -->
+    <aside class="zoua-side">
+      <div class="zoua-logo">
+        <span class="zou-icon zou-icon-play"></span>
+        <div><b>后台管理系统</b><small>ZOU VIDEO ADMIN</small></div>
       </div>
-    </div>
 
-    <!-- 仪表盘统计卡片 -->
-    <div class="zou-stat-cards">
-      <div class="zou-stat-card"><div class="zou-stat-card__num" id="zouStatVideo">-</div><div class="zou-stat-card__label"><span class="zou-icon zou-icon-film"></span>影片总数</div></div>
-      <div class="zou-stat-card"><div class="zou-stat-card__num" id="zouStatUser">-</div><div class="zou-stat-card__label"><span class="zou-icon zou-icon-user"></span>用户总数</div></div>
-      <div class="zou-stat-card"><div class="zou-stat-card__num" id="zouStatCmt">-</div><div class="zou-stat-card__label"><span class="zou-icon zou-icon-chat"></span>评论总数</div></div>
-      <div class="zou-stat-card"><div class="zou-stat-card__num" id="zouStatPlays">-</div><div class="zou-stat-card__label"><span class="zou-icon zou-icon-fire"></span>总播放量</div></div>
-    </div>
+      <nav class="zoua-nav" id="zouAdminTabs">
+        <button class="zoua-item zou-tabs__item zou-tabs__item--active" data-t="video">
+          <span class="zou-icon zou-icon-play"></span>影片管理
+        </button>
+        <button class="zoua-item zou-tabs__item" data-t="category">
+          <span class="zou-icon zou-icon-tag"></span>分类管理
+        </button>
+        <button class="zoua-item zou-tabs__item" data-t="user">
+          <span class="zou-icon zou-icon-user"></span>用户管理
+        </button>
+        <a class="zoua-item" href="#zouTop">
+          <span class="zou-icon zou-icon-chart"></span>仪表盘
+        </a>
+      </nav>
 
-    <!-- 仪表盘图表（数据来自统计接口，不写死） -->
-    <div class="zou-chart-box">
-      <div class="zou-panel__title"><span><span class="zou-icon zou-icon-chart"></span>各分类影片数量</span></div>
-      <canvas class="zou-chart" id="zouChartCat"></canvas>
-    </div>
-    <div class="zou-chart-box">
-      <div class="zou-panel__title"><span><span class="zou-icon zou-icon-history"></span>近 7 天新增影片</span></div>
-      <canvas class="zou-chart" id="zouChartDaily"></canvas>
-    </div>
+      <div class="zoua-side__foot">
+        <span class="zou-ai-badge" id="zouAdminUser">--</span>
+        <a class="zou-mini-btn zou-btn--ghost" href="index.html" target="_blank">
+          <span class="zou-icon zou-icon-home"></span>前台首页
+        </a>
+        <button class="zou-mini-btn zou-mini-btn--del" id="zouAdminLogout">
+          <span class="zou-icon zou-icon-close"></span>退出登录
+        </button>
+      </div>
+    </aside>
 
-    <!-- 实体管理 tab -->
-    <div class="zou-admin-tabs" id="zouAdminTabs" style="margin-top:0.875rem">
-      <button class="zou-tabs__item zou-tabs__item--active" data-t="video"><span class="zou-icon zou-icon-film"></span> 影片管理</button>
-      <button class="zou-tabs__item" data-t="category"><span class="zou-icon zou-icon-grid"></span> 分类管理</button>
-      <button class="zou-tabs__item" data-t="user"><span class="zou-icon zou-icon-user"></span> 用户管理</button>
-    </div>
+    <!-- ===== 右侧内容区 ===== -->
+    <main class="zoua-main">
+      <div class="zoua-top">
+        <div>
+          <h1>数据总览</h1>
+          <p>影片 / 分类 / 用户三实体管理 · 未登录访问管理接口将被拦截（401）</p>
+        </div>
+      </div>
 
-    <!-- 搜索与新增 -->
-    <div class="zou-toolbar">
-      <input class="zou-searchbar__input" id="zouAdminKw" placeholder="输入关键词搜索...">
-      <button class="zou-btn" id="zouAdminSearch" style="height:2.125rem;padding:0 0.75rem">搜索</button>
-      <button class="zou-btn zou-btn--ghost" id="zouAdminAdd" style="height:2.125rem;padding:0 0.75rem"><span class="zou-icon zou-icon-plus"></span>新增</button>
-    </div>
+      <!-- 统计卡片 -->
+      <section class="zou-stat-cards">
+        <div class="zou-stat-card"><p class="zou-stat-card__num" id="zouStatVideo">--</p><p class="zou-stat-card__label"><span class="zou-icon zou-icon-play"></span>影片总数</p></div>
+        <div class="zou-stat-card"><p class="zou-stat-card__num" id="zouStatUser">--</p><p class="zou-stat-card__label"><span class="zou-icon zou-icon-user"></span>用户总数</p></div>
+        <div class="zou-stat-card"><p class="zou-stat-card__num" id="zouStatCmt">--</p><p class="zou-stat-card__label"><span class="zou-icon zou-icon-comment"></span>评论总数</p></div>
+        <div class="zou-stat-card"><p class="zou-stat-card__num" id="zouStatPlays">--</p><p class="zou-stat-card__label"><span class="zou-icon zou-icon-fire"></span>累计播放</p></div>
+      </section>
 
-    <!-- 数据表格 -->
-    <div class="zou-table-wrap" style="overflow-x:auto">
-      <table class="zou-table" id="zouAdminTable"></table>
-    </div>
-    <div class="zou-pagination" id="zouAdminPager"></div>
+      <!-- 仪表盘图表（Canvas 手绘，数据来自统计接口） -->
+      <div class="zoua-charts">
+        <div class="zou-chart-box">
+          <h3 class="zou-panel__title"><span class="zou-icon zou-icon-chart"></span>各分类影片数量（柱状图）</h3>
+          <canvas class="zou-chart" id="zouChartCat"></canvas>
+        </div>
+        <div class="zou-chart-box">
+          <h3 class="zou-panel__title"><span class="zou-icon zou-icon-chart"></span>近 7 日新增影片（折线图）</h3>
+          <canvas class="zou-chart" id="zouChartDaily"></canvas>
+        </div>
+      </div>
 
-    <footer class="zou-footer">
-      zou视频后台 · 邹欣茹 24002120217 · 2026年11月
-    </footer>
+      <!-- 管理工具条 -->
+      <div class="zou-toolbar">
+        <input class="zou-searchbar__input" id="zouAdminKw" placeholder="搜索影片 / 分类 / 用户名，回车也可">
+        <button class="zou-btn" id="zouAdminSearch"><span class="zou-icon zou-icon-search"></span>搜索</button>
+        <button class="zou-btn zou-btn--ghost" id="zouAdminAdd"><span class="zou-icon zou-icon-add"></span>新增</button>
+      </div>
+
+      <!-- 数据表格 -->
+      <div class="zou-table-wrap">
+        <table class="zou-table">
+          <thead><tr></tr></thead>
+          <tbody id="zouAdminTable"></tbody>
+        </table>
+      </div>
+      <div class="zou-pagination" id="zouAdminPager"></div>
+
+      <footer class="zou-footer">zou-video 后台管理系统 · 邹欣茹 24002120217 · 仅管理员可访问</footer>
+    </main>
   </div>
 
-  <!-- 编辑弹窗 -->
+  <!-- 新增/编辑弹窗（表单字段由 zou-admin.js 按实体动态生成） -->
   <div class="zou-modal-mask" id="zouAdminModal">
     <div class="zou-modal">
-      <div class="zou-modal__title"><span id="zouModalTitle">编辑</span><span id="zouModalClose"><span class="zou-icon zou-icon-close"></span></span></div>
-      <div id="zouModalBody"></div>
+      <h3 class="zou-modal__title"><span id="zouModalTitle">新增</span><span class="zou-modal__close" id="zouModalClose">×</span></h3>
+      <div class="zou-modal__body" id="zouModalBody"></div>
       <div class="zou-modal__foot">
-        <button class="zou-btn zou-btn--ghost" id="zouModalCancel">取消</button>
-        <button class="zou-btn" id="zouModalSave">保存</button>
+        <button type="button" class="zou-btn zou-btn--ghost" id="zouModalCancel">取消</button>
+        <button type="button" class="zou-btn" id="zouModalSave">保存</button>
       </div>
     </div>
   </div>

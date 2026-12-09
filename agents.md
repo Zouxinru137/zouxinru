@@ -13,7 +13,7 @@ zou-video/
 ├── index.html / list.html / detail.html / search.html
 ├── login.html / register.html / profile.html / rank.html
 ├── vip.html / goods.html   # 会员专区 / 好物商城（2026 版新增浅色页）
-├── admin.html              # 后台管理（单页，含仪表盘）
+├── admin.html              # 后台管理（PC 端布局：左侧导航栏 + 数据总览 + 三实体管理，支持 #type= 深链接）
 ├── css/zouxinru.css        # 全站唯一外部样式
 ├── js/                     # zou-common.js 公共脚本 + 各页面脚本
 ├── images/                 # 本地图片素材（禁止 CDN；actor*.jpg 由 tools 脚本生成）
@@ -33,7 +33,7 @@ zou-video/
 - 缩进 2 空格；字符串使用单引号；每完成一个功能 git commit 一次（feat/fix/docs 前缀）。
 
 ## 4. 技术选型
-- 端：移动端（375px 设计稿，rem + Flex 布局，不做响应式）。
+- 端：前台移动端（375px 设计稿，rem + Flex 布局，不做响应式）；后台 admin.html 为 PC 端布局（左侧导航 + 内容区，根字号锁定 16px）。
 - 后端：路径 A —— Node.js 内置 http 模块（零第三方依赖，不用 Express）+ SQLite（node:sqlite 内置模块）。
 - 图表：Canvas 2D 手绘柱状图/折线图（零第三方库，不用 ECharts）；图标：自制 zou-iconfont 字体图标。
 - LLM：后端调用大模型生成剧情简介与 AI 智能客服（密钥仅存后端环境变量）。

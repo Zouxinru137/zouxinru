@@ -359,6 +359,17 @@ const zouAdmin = {
   }
 };
 
+/* 支持 #type=video/category/user 深链接，直达对应管理页（邹欣茹 24002120217 2026-12-09） */
+(function () {
+  const zouHashType = (location.hash.match(/type=(video|category|user)/) || [])[1];
+  if (zouHashType) {
+    zouAdmin.type = zouHashType;
+    zouAdmin.page = 1;
+    document.querySelectorAll('#zouAdminTabs .zou-tabs__item').forEach(b =>
+      b.classList.toggle('zou-tabs__item--active', b.dataset.t === zouHashType));
+  }
+})();
+
 /* tab 切换 */
 document.querySelectorAll('#zouAdminTabs .zou-tabs__item').forEach(btn => {
   btn.addEventListener('click', () => {
