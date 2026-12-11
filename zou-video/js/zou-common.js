@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 文件名：zou-common.js
  * 作者：邹欣茹  学号：24002120217
  * 时间：2026-11-27
@@ -16,22 +16,50 @@
   }
 })();
 
-/* zouFetch：统一请求封装（自动携带 token；401 时清除登录态并跳转登录页） */
+/* 静态托管降级：GitHub Pages 等无后端环境下自动启用本地兜底数据（zou-data.js + zou-mock.js），
+   本地接口不可达时也会自动降级，保证任何环境都能浏览演示 */
+window.ZOU_MOCK_READY = new Promise(resolve => { window.__zouMockResolve = resolve; });
+(function () {
+  const zouStatic = /github\.io$|githubpreview\.io$/.test(location.hostname);
+  if (zouStatic) window.ZOU_STATIC = true;
+  let zouMockLoading = false;
+  window.zouEnsureMock = function () {
+    if (!zouMockLoading) {
+      zouMockLoading = true;
+      ['js/zou-data.js', 'js/zou-mock.js'].forEach(src => {
+        const s = document.createElement('script');
+        s.src = src; s.async = false;
+        document.head.appendChild(s);
+      });
+    }
+    return window.ZOU_MOCK_READY;
+  };
+  if (zouStatic) window.zouEnsureMock();
+})();
+
+/* zouFetch：统一请求封装（自动携带 token；401 时清除登录态并跳转登录页；
+   接口不可达时降级到 zou-mock.js 本地路由，响应格式保持 {code,message,data}） */
 async function zouFetch(url, options = {}) {
   const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
   const token = localStorage.getItem('zou_token');
   if (token) headers.Authorization = 'Bearer ' + token;
-  const resp = await fetch(url, Object.assign({}, options, { headers }));
-  const json = await resp.json();
-  if (json.code === 401) {
-    localStorage.removeItem('zou_token');
-    localStorage.removeItem('zou_user');
-    if (!location.pathname.includes('login.html')) {
-      zouToast('请先登录');
-      setTimeout(() => (location.href = 'login.html'), 600);
+  if (window.ZOU_STATIC) return window.zouMock(url, options);
+  try {
+    const resp = await fetch(url, Object.assign({}, options, { headers }));
+    const json = await resp.json();
+    if (json.code === 401) {
+      localStorage.removeItem('zou_token');
+      localStorage.removeItem('zou_user');
+      if (!location.pathname.includes('login.html')) {
+        zouToast('请先登录');
+        setTimeout(() => (location.href = 'login.html'), 600);
+      }
     }
+    return json;
+  } catch (e) {
+    await window.zouEnsureMock();
+    return window.zouMock(url, options);
   }
-  return json;
 }
 
 /* zouToast：轻提示 */
